@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surgical Safety Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    body.ssc-print-doc,
+    body.ssc-print-doc .ssc-print-area,
+    body.ssc-print-doc .ssc-med-box,
+    body.ssc-print-doc .ot-print-letterhead {
+        font-family: Poppins, sans-serif;
+    }
+    body.ssc-print-doc {
+        font-family: Poppins, sans-serif;
+        line-height: 1.55;
+        color: #636363;
+        font-weight: 300;
+        max-width: 210mm;
+        width: 100%;
+        margin: 0 auto;
+        padding: 10mm;
+        box-sizing: border-box;
+        background: #fff;
+    }
+    body.ssc-print-doc strong,
+    body.ssc-print-doc b {
+        font-family: Poppins, sans-serif;
+        font-weight: 600;
+        color: #000000;
+    }
+    .ssc-doc-title {
+        text-align: center;
+        font-family: Poppins, sans-serif;
+        font-size: 1.25em;
+        font-weight: 700;
+        color: #000000;
+        margin: 0 0 18px 0;
+        line-height: 2;
+    }
+    body.ssc-print-doc .ssc-surgery-line {
+        margin: 6px 0 16px 0;
+        font-weight: 400;
+    }
+    body.ssc-print-doc .ssc-surgery-line > strong {
+        font-weight: normal;
+    }
+    body.ssc-print-doc .ssc-surgery-line-value {
+        font-weight: 400;
+        color: #636363;
+    }
+    .ssc-print-area {
+        margin-top: 16px;
+    }
+    /* Checklist only — letterhead is injected before .ssc-print-area; unscoped table/td rules caused double borders */
+    .ssc-print-area .ssc-checklist-tbl {
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+        box-sizing: border-box;
+        border-right: 1px solid #000;
+        box-shadow: inset -1px 0 0 #000;
+    }
+    .ssc-checklist-tbl col {
+        width: 33.33%;
+    }
+    .ssc-print-area th,
+    .ssc-print-area td {
+        border: 1px solid #ada9a9;
+        padding: 6px 8px;
+        font-family: Poppins, sans-serif;
+        font-size: 16px;
+        line-height: 1.82;
+        color: #636363;
+        font-weight: 300;
+        box-sizing: border-box;
+    }
+    /* Checklist grid: faint vertical dividers, dark horizontal / outer lines */
+    .ssc-print-area .ssc-checklist-tbl thead th {
+        border-top-color: #000;
+        border-bottom-color: #000;
+    }
+    .ssc-print-area .ssc-checklist-tbl th:first-child,
+    .ssc-print-area .ssc-checklist-tbl td:first-child {
+        border-left-color: #000;
+    }
+    .ssc-print-area .ssc-checklist-tbl th:last-child,
+    .ssc-print-area .ssc-checklist-tbl td:last-child {
+        border-right-color: #000;
+    }
+    .ssc-print-area .ssc-checklist-tbl > tbody > tr:first-of-type > td {
+        border-bottom-color: #000;
+    }
+    .ssc-print-area .ssc-checklist-tbl tr.ssc-signature-foot-row td {
+        border-bottom-color: #000;
+    }
+    .ssc-print-area .ssc-checklist-tbl td {
+        vertical-align: top;
+    }
+    .ssc-checklist-tbl th {
+        text-align: center;
+        vertical-align: middle;
+        background-color: #e8e8e8;
+        color: #636363;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 400;
+        padding: 4px 5px;
+    }
+    .ssc-th-wrap {
+        display: block;
+        width: 100%;
+        text-align: center;
+        line-height: 2;
+        font-family: Poppins, sans-serif;
+        font-size: 0.95em;
+        font-weight: 600;
+        color: #000000;
+    }
+    .ssc-stage-cell {
+        vertical-align: top;
+    }
+    .ssc-stage-inner {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+    .ssc-stage-content {
+        min-width: 0;
+        display: block;
+    }
+    .ssc-stage-content > ul {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+    .ssc-checklist-tbl > tbody > tr:first-of-type > td.ssc-stage-cell {
+        height: auto;
+        vertical-align: top;
+        padding-bottom: 8px;
+    }
+    .ssc-checklist-tbl > tbody > tr:first-of-type > td {
+        border-bottom: 1px solid #000;
+    }
+    .ssc-checklist-tbl tr.ssc-signature-foot-row td {
+        vertical-align: top;
+        background-color: #fff;
+        border-top: none;
+        padding: 12px 8px 14px 8px;
+    }
+    .ssc-checklist-tbl tr.ssc-signature-foot-row {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .ssc-checklist-tbl tr.ssc-signature-foot-row .signature-line:first-child {
+        margin-top: 0;
+    }
+    .text-center {
+        text-align: center;
+    }
+    ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin: 0;
+    }
+    li {
+        margin-bottom: 0.18em;
+        line-height: 1.82;
+    }
+    /* Checklist: section headings faint, checkbox item text dark bold */
+    .ssc-checklist-tbl .ssc-stage-content strong,
+    .ssc-checklist-tbl .ssc-stage-content b {
+        color: #8a8a8a;
+        font-weight: normal;
+        font-family: Poppins, sans-serif;
+    }
+    .ssc-checklist-tbl .ssc-stage-content li {
+        color: #000000;
+        font-weight: 500;
+        font-family: Poppins, sans-serif;
+    }
+    .ssc-print-area .indented li {
+        line-height: 1.88;
+        margin-bottom: 0.14em;
+    }
+    .indented {
+        padding-left: 16px;
+        margin-top: 2px;
+    }
+    .signatures {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+    .signature-block {
+        width: 48%;
+        margin-bottom: 20px;
+    }
+    .signature-line {
+        margin-top: 0.35em;
+        line-height: 1.35;
+    }
+    .ssc-signature-foot-row .ssc-sign-name-line {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 0.45em;
+        margin-top: 1.1em;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .ssc-signature-foot-row .ssc-sign-name-line b {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-weight: 600;
+    }
+    .ssc-signature-foot-row .ssc-sign-name-pad {
+        flex: 1 1 auto;
+        min-width: 12mm;
+        min-height: 2.4em;
+        margin-bottom: 0.15em;
+        border-bottom: 1px solid #000;
+        box-sizing: border-box;
+    }
+    .footer-note {
+        font-weight: bold;
+        margin-top: 20px;
+        font-size: 0.9em;
+    }
+    .ssc-signatures-wrap {
+        padding-top: 12px;
+    }
+    .ssc-signatures-wrap .footer-note {
+        text-align: center;
+        margin-top: 8px;
+    }
+    /* Medication boxes (moved from PAC print) */
+    .ssc-med-bottom-block {
+        margin-top: 10px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .ssc-med-cols {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        width: 100%;
+        align-items: stretch;
+        margin: 8px 0 0 0;
+        box-sizing: border-box;
+    }
+    .ssc-med-cols > .ssc-med-box {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 46%;
+        min-width: 220px;
+        min-height: 0;
+        box-sizing: border-box;
+        border: 1px solid #ada9a9;
+        padding: 10px 12px 16px 12px;
+        background: #fff;
+    }
+    .ssc-med-cols > .ssc-med-box > .ssc-med-signrow:last-child {
+        margin-top: auto;
+    }
+    .ssc-med-box p {
+        margin: 0.4em 0;
+        font-family: Poppins, sans-serif;
+        font-size: 16px;
+        line-height: 2;
+        color: #636363;
+        font-weight: 300;
+    }
+    .ssc-med-box p:first-of-type { margin-top: 0; }
+    .ssc-med-post-surgery-heading {
+        margin: 0.65em 0 0.35em 0;
+        font-size: 16px;
+        line-height: 2;
+    }
+    .ssc-med-signrow {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        gap: 0.45em 0.65em;
+        margin: 1.4em 0 0 0;
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+        line-height: 2;
+    }
+    .ssc-med-datelike {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-end;
+        flex: 1 1 0;
+        min-width: 0;
+        gap: 0.45em;
+        margin: 0;
+        font-size: 16px;
+        line-height: 2;
+    }
+    .ssc-med-datetime-row {
+        margin: 1em 0 0.85em 0;
+    }
+    .ssc-med-datelike b {
+        flex: 0 0 auto;
+        font-weight: 600;
+        color: #000000;
+        white-space: nowrap;
+    }
+    .ssc-med-ruled {
+        display: block;
+        flex: 1 1 auto;
+        min-width: 18mm;
+        min-height: 2.4em;
+        margin-bottom: 0.15em;
+        border-bottom: 1px solid #000;
+        box-sizing: border-box;
+    }
+    .ssc-med-sign-pad {
+        min-width: 22mm;
+        max-width: 34mm;
+        min-height: 2.4em;
+    }
+    @page {
+        size: A4;
+        margin: 2mm 7mm;
+    }
+    @media screen {
+        body.ssc-print-doc {
+            min-height: 297mm;
+            box-shadow: 0 0 0 1px #d0d0d0;
+        }
+    }
+    @media print {
+        @page {
+            size: A4;
+            margin: 2mm 7mm;
+        }
+        *, *::before, *::after {
+            box-sizing: border-box !important;
+        }
+        .noPrint,
+        .footer,
+        .print-footer {
+            display: none !important;
+        }
+        html {
+            height: auto !important;
+            min-height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+        body.ssc-print-doc {
+            margin: 0 !important;
+            padding: 0 !important;
+            font-family: Poppins, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.48 !important;
+            color: #636363 !important;
+            font-weight: 300 !important;
+            min-height: auto !important;
+            height: auto !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            overflow: visible !important;
+            display: block !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        body.ssc-print-doc .ot-print-letterhead {
+            flex: 0 0 auto !important;
+            margin: 0 0 6px 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        body.ssc-print-doc .ot-print-letterhead table.ot-header-grid {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            border-right: 1px solid #ada9a9 !important;
+        }
+        body.ssc-print-doc .ot-print-letterhead .ot-header-grid td.ot-logo-cell img,
+        body.ssc-print-doc .ot-print-letterhead .ot-header-grid .ot-nabh-img {
+            max-height: 34px !important;
+            width: auto !important;
+        }
+        body.ssc-print-doc .ot-logo-cell,
+        body.ssc-print-doc .ot-nabh-cell {
+            padding: 4px 6px !important;
+        }
+        body.ssc-print-doc .ot-print-letterhead .ot-header-grid td,
+        body.ssc-print-doc .ot-print-letterhead .ot-header-grid th {
+            padding: 2px 4px !important;
+        }
+        body.ssc-print-doc .ot-patient-strip {
+            margin: 5px 0 0 0 !important;
+        }
+        body.ssc-print-doc .ot-letterhead-bottom-rule {
+            margin-top: 4px !important;
+        }
+        body.ssc-print-doc .ot-header-grid table.ot-dr-block td {
+            padding: 2px 4px !important;
+            font-size: 0.88em !important;
+            line-height: 1.38 !important;
+        }
+        body.ssc-print-doc .ot-patient-strip .ot-patient-tbl td {
+            padding: 2px 4px !important;
+            font-size: 13px !important;
+            line-height: 1.38 !important;
+            border-color: #ada9a9 !important;
+            border-top: none !important;
+            border-left: none !important;
+            border-right: 1px solid #ada9a9 !important;
+            border-bottom: 1px solid #ada9a9 !important;
+        }
+        body.ssc-print-doc .ot-patient-strip .tblborder td {
+            padding: 2px 4px !important;
+            font-size: 12px !important;
+            line-height: 1.42 !important;
+        }
+        body.ssc-print-doc strong,
+        body.ssc-print-doc b {
+            font-family: Poppins, sans-serif !important;
+            font-weight: 600 !important;
+            color: #000000 !important;
+        }
+        body.ssc-print-doc .noPrint {
+            flex: 0 0 auto;
+        }
+        body.ssc-print-doc .ssc-print-area {
+            margin: 8px 0 0 0 !important;
+            padding: 0 !important;
+            display: block !important;
+            min-height: 0 !important;
+            min-width: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            page-break-inside: auto !important;
+            break-inside: auto !important;
+        }
+        body.ssc-print-doc .ssc-surgery-line {
+            margin: 4px 0 6px 0 !important;
+            font-size: 13px !important;
+            line-height: 1.38 !important;
+            font-weight: 300 !important;
+            flex: 0 0 auto !important;
+        }
+        body.ssc-print-doc .ssc-surgery-line > strong {
+            font-weight: normal !important;
+        }
+        body.ssc-print-doc .ssc-surgery-line-value {
+            font-weight: 400 !important;
+            color: #636363 !important;
+        }
+        body.ssc-print-doc .ssc-doc-title {
+            text-align: center !important;
+            font-family: Poppins, sans-serif !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            color: #000000 !important;
+            margin: 4px 0 6px 0 !important;
+            line-height: 1.42 !important;
+            flex: 0 0 auto !important;
+        }
+        body.ssc-print-doc .ssc-print-area .ssc-checklist-tbl,
+        body.ssc-print-doc .ssc-print-area table {
+            width: 100% !important;
+            max-width: 100% !important;
+            border-collapse: collapse !important;
+            margin: 0 !important;
+            table-layout: fixed !important;
+            box-sizing: border-box !important;
+            border-right: 1px solid #000 !important;
+            box-shadow: inset -1px 0 0 #000 !important;
+        }
+        body.ssc-print-doc .ssc-print-area .ssc-checklist-tbl col {
+            width: 33.33% !important;
+        }
+        body.ssc-print-doc .ssc-print-area thead {
+            display: table-header-group;
+        }
+        body.ssc-print-doc .ssc-print-area tbody tr {
+            page-break-inside: auto !important;
+            break-inside: auto !important;
+        }
+        body.ssc-print-doc .ssc-print-area .ssc-checklist-tbl tbody tr {
+            page-break-inside: auto !important;
+            break-inside: auto !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl > tbody > tr:first-of-type {
+            page-break-inside: auto !important;
+            break-inside: auto !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl > tbody > tr:first-of-type td {
+            page-break-inside: auto !important;
+            break-inside: auto !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl tbody tr.ssc-signature-foot-row {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            page-break-before: avoid !important;
+            break-before: avoid !important;
+        }
+        body.ssc-print-doc .ssc-print-area th,
+        body.ssc-print-doc .ssc-print-area td {
+            border: 1px solid #ada9a9 !important;
+            padding: 2px 4px !important;
+            vertical-align: top !important;
+            font-family: Poppins, sans-serif !important;
+            font-size: 12.5px !important;
+            line-height: 1.42 !important;
+            color: #636363 !important;
+            font-weight: 300 !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            overflow: visible !important;
+        }
+        body.ssc-print-doc .ssc-print-area .ssc-checklist-tbl thead th {
+            border-top-color: #000 !important;
+            border-bottom-color: #000 !important;
+        }
+        body.ssc-print-doc .ssc-print-area .ssc-checklist-tbl th:first-child,
+        body.ssc-print-doc .ssc-print-area .ssc-checklist-tbl td:first-child {
+            border-left-color: #000 !important;
+        }
+        body.ssc-print-doc .ssc-print-area .ssc-checklist-tbl th:last-child,
+        body.ssc-print-doc .ssc-print-area .ssc-checklist-tbl td:last-child {
+            border-right-color: #000 !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl > tbody > tr:first-of-type > td {
+            border-bottom: 1px solid #000 !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl > tbody > tr:first-of-type > td.ssc-stage-cell {
+            padding-bottom: 8px !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl tr.ssc-signature-foot-row td {
+            border-top: none !important;
+            border-bottom-color: #000 !important;
+            padding: 8px 4px 4px 4px !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl td {
+            vertical-align: top !important;
+        }
+        body.ssc-print-doc .ssc-th-wrap {
+            display: block !important;
+            text-align: center !important;
+            line-height: 1.38 !important;
+            font-size: 12.5px !important;
+            font-family: Poppins, sans-serif !important;
+            font-weight: 600 !important;
+            color: #000000 !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl > tbody > tr:first-of-type > td.ssc-stage-cell {
+            height: auto !important;
+            vertical-align: top !important;
+        }
+        body.ssc-print-doc .ssc-stage-inner {
+            display: block !important;
+            min-width: 0 !important;
+            height: auto !important;
+            min-height: 0 !important;
+        }
+        body.ssc-print-doc .ssc-stage-content {
+            height: auto !important;
+            min-height: 0 !important;
+            display: block !important;
+        }
+        body.ssc-print-doc .ssc-stage-content > ul {
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            height: auto !important;
+            min-height: 0 !important;
+        }
+        body.ssc-print-doc .ssc-print-area tbody tr td {
+            min-height: 0 !important;
+            height: auto !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl th {
+            background-color: #e8e8e8 !important;
+            color: #000000 !important;
+            text-align: center !important;
+            vertical-align: middle !important;
+            padding: 4px 5px !important;
+            font-size: 12.5px !important;
+            font-weight: 600 !important;
+            line-height: 1.38 !important;
+        }
+        body.ssc-print-doc .ssc-print-area ul {
+            padding-left: 0 !important;
+            margin: 0 !important;
+        }
+        body.ssc-print-doc .ssc-print-area ul ul {
+            margin: 0 !important;
+            padding-left: 0 !important;
+        }
+        body.ssc-print-doc .ssc-print-area li {
+            margin-bottom: 0.04em !important;
+            line-height: 1.4 !important;
+        }
+        body.ssc-print-doc .ssc-print-area ul ul li {
+            margin-bottom: 0.03em !important;
+            line-height: 1.36 !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl .ssc-stage-content strong,
+        body.ssc-print-doc .ssc-checklist-tbl .ssc-stage-content b {
+            color: #8a8a8a !important;
+            font-weight: normal !important;
+            font-family: Poppins, sans-serif !important;
+        }
+        body.ssc-print-doc .ssc-checklist-tbl .ssc-stage-content li {
+            color: #000000 !important;
+            font-weight: 600 !important;
+            font-family: Poppins, sans-serif !important;
+        }
+        body.ssc-print-doc .ssc-print-area .indented {
+            padding-left: 10px !important;
+            margin-top: 0.08em !important;
+        }
+        /* Letterhead: undo any stray borders from generic body rules; frame draws outer box */
+        body.ssc-print-doc .ot-print-letterhead table {
+            margin-bottom: 0 !important;
+            page-break-inside: auto !important;
+        }
+        body.ssc-print-doc .ot-print-letterhead .ot-header-grid td,
+        body.ssc-print-doc .ot-print-letterhead .ot-header-grid th {
+            border-color: #ada9a9 !important;
+        }
+        body.ssc-print-doc .ot-patient-strip .ot-patient-tbl tr td:last-child {
+            border-right: none !important;
+        }
+        body.ssc-print-doc .ot-patient-strip .ot-patient-tbl tr:last-child td {
+            border-bottom: none !important;
+        }
+        body.ssc-print-doc .ot-patient-strip table.tblborder {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            border-right: 1px solid #ada9a9 !important;
+        }
+        body.ssc-print-doc .ssc-signatures-wrap {
+            margin: 0 !important;
+            padding-top: 3px !important;
+            page-break-before: avoid !important;
+            break-before: avoid !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        body.ssc-print-doc .ssc-signatures-wrap .footer-note {
+            text-align: center !important;
+            font-weight: 700 !important;
+            margin: 2px 0 4px 0 !important;
+            font-size: 14px !important;
+            line-height: 1.38 !important;
+        }
+        body.ssc-print-doc .ssc-med-bottom-block {
+            margin-top: 2px !important;
+            page-break-before: avoid !important;
+            break-before: avoid !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        body.ssc-print-doc .ssc-med-cols {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            gap: 5px 6px !important;
+            margin: 0 !important;
+            align-items: stretch !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+        body.ssc-print-doc .ssc-med-cols > .ssc-med-box {
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 4px 6px 5px 6px !important;
+            border: 1px solid #ada9a9 !important;
+            box-sizing: border-box !important;
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+        }
+        body.ssc-print-doc .ssc-med-cols > .ssc-med-box > .ssc-med-signrow:last-child {
+            margin-top: auto !important;
+        }
+        body.ssc-print-doc .ssc-med-cols > .ssc-med-box:last-child {
+            border-right: 1px solid #ada9a9 !important;
+            box-shadow: inset -1px 0 0 #ada9a9 !important;
+        }
+        body.ssc-print-doc .ssc-med-box p,
+        body.ssc-print-doc .ssc-med-post-surgery-heading,
+        body.ssc-print-doc .ssc-med-signrow,
+        body.ssc-print-doc .ssc-med-datelike {
+            font-family: Poppins, sans-serif !important;
+            font-size: 12.5px !important;
+            line-height: 1.34 !important;
+            color: #636363 !important;
+            font-weight: 300 !important;
+        }
+        body.ssc-print-doc .ssc-med-box p {
+            margin: 0.05em 0 !important;
+        }
+        body.ssc-print-doc .ssc-med-post-surgery-heading {
+            margin: 0.1em 0 0.05em 0 !important;
+        }
+        body.ssc-print-doc .ssc-med-datetime-row {
+            margin: 2px 0 3px 0 !important;
+        }
+        body.ssc-print-doc .ssc-med-signrow {
+            margin: 3px 0 0 0 !important;
+            gap: 0.25em 0.4em !important;
+        }
+        body.ssc-print-doc .ssc-med-ruled {
+            min-height: 11px !important;
+            margin-bottom: 2px !important;
+            border-bottom: 1px solid #000 !important;
+        }
+        body.ssc-print-doc .ssc-med-sign-pad {
+            min-height: 11px !important;
+        }
+        body.ssc-print-doc .ssc-med-datelike b {
+            font-weight: 600 !important;
+            color: #000000 !important;
+        }
+        body.ssc-print-doc .signature-line {
+            margin-top: 0.25em !important;
+            font-size: 12.5px !important;
+            line-height: 1.42 !important;
+            color: #636363 !important;
+            font-family: Poppins, sans-serif !important;
+            font-weight: 300 !important;
+        }
+        body.ssc-print-doc .ssc-signature-foot-row .ssc-sign-name-line {
+            margin-top: 4px !important;
+        }
+        body.ssc-print-doc .ssc-signature-foot-row .ssc-sign-name-pad {
+            min-height: 14px !important;
+            margin-bottom: 2px !important;
+            border-bottom: 1px solid #000 !important;
+        }
+        body.ssc-print-doc .ot-doc-form-title {
+            display: none !important;
+        }
+        body.ssc-print-doc .ot-patient-frame {
+            border: 1px solid #ada9a9 !important;
+        }
+        body.ssc-print-doc .ssc-print-area .ssc-checklist-tbl {
+            page-break-after: avoid !important;
+            break-after: avoid !important;
+        }
+        body.ssc-print-doc .ot-letterhead-bottom-rule {
+            margin-top: 4px !important;
+        }
+    }
+</style>
+</head>
+<body class="ssc-print-doc">
+
+<div class="ssc-print-area">
+    <p class="ssc-doc-title">Surgical Safety Checklist – Ophthalmology (Based on WHO Surgical Check List)</p>
+    <p class="ssc-surgery-line">Date &amp; Name &amp; Site of Surgery: _________________________________________</p>
+    <table class="ssc-checklist-tbl">
+        <colgroup>
+            <col style="width: 33.33%" />
+            <col style="width: 33.33%" />
+            <col style="width: 33.34%" />
+        </colgroup>
+        <thead>
+            <tr>
+                <th scope="col"><div class="ssc-th-wrap">Before Anesthesia (Sign in)</div></th>
+                <th scope="col"><div class="ssc-th-wrap">Before Incision (Time out)</div></th>
+                <th scope="col"><div class="ssc-th-wrap">Before leaving operating room (Sign out)</div></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="ssc-stage-cell">
+                    <div class="ssc-stage-inner">
+                    <div class="ssc-stage-content">
+                        <ul>
+                            <li><strong>Patient Has Confirmed</strong>
+                                <ul class="indented">
+                                    <li>&#9744; Identity</li>
+                                    <li>&#9744; Site</li>
+                                    <li>&#9744; Procedure</li>
+                                    <li>&#9744; Consent</li>
+                                </ul>
+                            </li>
+                            <li>&#9744; Site marked</li>
+                            <li>&#9744; History &amp; physical reviewed</li>
+                            <li>&#9744; Presurgical assessment complete</li>
+                            <li>&#9744; Preanesthesia assessment complete</li>
+                            <li>&#9744; Anesthesia safety check done</li>
+                            <li><strong>Does patient have: Difficult airway/aspiration risk?</strong>
+                                <br>
+                                &#9744; Not applicable &nbsp; &#9744; No &nbsp; &#9744; Yes: equipment/assistance available
+                            </li>
+                            <li><strong>History of Flomax/alpha 1-a inhibitor?</strong>
+                                <br>
+                                &#9744; No &nbsp; &#9744; Yes
+                            </li>
+                            <li><strong>History of anticoagulants?</strong>
+                                <br>
+                                &#9744; No &nbsp; &#9744; Yes
+                                <ul class="indented">
+                                    <li>&#9744; Continued</li>
+                                    <li>&#9744; Stopped as instructed</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    </div>
+                </td>
+                <td class="ssc-stage-cell">
+                    <div class="ssc-stage-inner">
+                    <div class="ssc-stage-content">
+                        <ul>
+                            <li>&#9744; All team members have introduced themselves by name and role</li>
+                            <li><strong>Surgeon, anesthesia provider and nurse orally confirm:</strong>
+                                <ul class="indented">
+                                    <li>&#9744; Patient</li>
+                                    <li>&#9744; Site</li>
+                                    <li>&#9744; Procedure</li>
+                                </ul>
+                            </li>
+                            <li><strong>Surgeon and nurse orally confirm:</strong>
+                                <ul class="indented">
+                                    <li>&#9744; Antibiotic</li>
+                                    <li>&#9744; Mitomycin-c/anti-neoplastic</li>
+                                    <li>&#9744; Implant style and power</li>
+                                    <li>&#9744; Devices</li>
+                                    <li>&#9744; Tissue</li>
+                                    <li>&#9744; Gas</li>
+                                    <li>&#9744; Dyes</li>
+                                </ul>
+                            </li>
+                            <li><strong>Anticipated critical events</strong>
+                                <ul class="indented">
+                                    <li><strong>Surgeon reviews</strong>
+                                        <ul class="indented">
+                                            <li>&#9744; Critical or unexpected steps</li>
+                                            <li>&#9744; Reviewed</li>
+                                            <li>&#9744; None anticipated</li>
+                                            <li>&#9744; Operative duration</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Anaesthesia provider reviews</strong>
+                                        <ul class="indented">
+                                            <li>&#9744; Any patient-specific concerns</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Nursing team reviews</strong>
+                                        <ul class="indented">
+                                            <li>&#9744; Sterility (including indicators results)</li>
+                                            <li>&#9744; Equipment issues</li>
+                                            <li>&#9744; Concerns</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    </div>
+                </td>
+                <td class="ssc-stage-cell">
+                    <div class="ssc-stage-inner">
+                    <div class="ssc-stage-content">
+                        <ul>
+                            <li><strong>Nurse orally confirms with team</strong>
+                                <ul class="indented">
+                                    <li>&#9744; Name of procedure recorded</li>
+                                    <li>&#9744; Instrument, sponge, sharp count correct
+                                        <ul class="indented">
+                                            <li>&#9744; Yes</li>
+                                            <li>&#9744; Not applicable</li>
+                                        </ul>
+                                    </li>
+                                    <li>&#9744; Specimen labeled (including patient name)
+                                        <ul class="indented">
+                                            <li>&#9744; Yes</li>
+                                            <li>&#9744; Not applicable</li>
+                                        </ul>
+                                    </li>
+                                    <li>&#9744; Equipment issues addressed</li>
+                                </ul>
+                            </li>
+                            <li><strong>Surgeon, anaesthesia provider and nurse</strong>
+                                <ul class="indented">
+                                    <li>&#9744; Key concerns for recovery and management of patient reviewed</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    </div>
+                </td>
+            </tr>
+           
+            <tr class="ssc-signature-foot-row">
+                <td>
+                    <div class="signature-line">Anaesthetist Sign</div>
+                    <div class="ssc-sign-name-line"><b>Name:</b><span class="ssc-sign-name-pad" role="presentation">&nbsp;</span></div>
+                </td>
+                <td>
+                    <div class="signature-line">Surgeon Sign</div>
+                    <div class="ssc-sign-name-line"><b>Name:</b><span class="ssc-sign-name-pad" role="presentation">&nbsp;</span></div>
+                </td>
+                <td>
+                    <div class="signature-line">Nurse Sign</div>
+                    <div class="ssc-sign-name-line"><b>Name:</b><span class="ssc-sign-name-pad" role="presentation">&nbsp;</span></div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="ssc-signatures-wrap">
+        <div class="ssc-med-bottom-block">
+            <div class="ssc-med-cols">
+                <div class="ssc-med-box ssc-med-left">
+                    <p><b>Pre Surgery Medication</b></p>
+                    <p>Pre Surgery Tropical Plus Eye Drop</p>
+                    <p>(Drop Every 10 Minutes 2 Times)</p>
+                    <p class="ssc-med-post-surgery-heading"><b>Post Surgery :</b></p>
+                    <p>Moxiroot Eye Drop</p>
+                    <p>Idylon Eye Drop</p>
+                    <p>Amfinac OD Eye Drop</p>
+                    <div class="ssc-med-signrow">
+                        <div class="ssc-med-datelike">
+                            <b>Dr Name</b>
+                            <span class="ssc-med-ruled" role="presentation">&nbsp;</span>
+                        </div>
+                        <div class="ssc-med-datelike">
+                            <b>Dr Sign</b>
+                            <span class="ssc-med-ruled ssc-med-sign-pad" role="presentation">&nbsp;</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ssc-med-box ssc-med-right">
+                    <p><b>Medication Order</b></p>
+                    <p>Pre Surgery Tropical Plus Eye Drop</p>
+                    <p>(Drop Every 10 Minutes 2 Times)</p>
+                    <div class="ssc-med-datelike ssc-med-datetime-row">
+                        <b>Date &amp; Time</b>
+                        <span class="ssc-med-ruled" role="presentation">&nbsp;</span>
+                    </div>
+                    <div class="ssc-med-datelike ssc-med-datetime-row">
+                        <b>Date &amp; Time</b>
+                        <span class="ssc-med-ruled" role="presentation">&nbsp;</span>
+                    </div>
+                    <div class="ssc-med-signrow">
+                        <div class="ssc-med-datelike">
+                            <b>Nurse Name</b>
+                            <span class="ssc-med-ruled" role="presentation">&nbsp;</span>
+                        </div>
+                        <div class="ssc-med-datelike">
+                            <b>Nurse Sign :</b>
+                            <span class="ssc-med-ruled ssc-med-sign-pad" role="presentation">&nbsp;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

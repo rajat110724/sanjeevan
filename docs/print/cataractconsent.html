@@ -1,0 +1,906 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Cataract Consent</title>
+<style type="text/css">
+body.cataract-consent-doc {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 2.1;
+  color: #000;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+/* Letterhead: breathing room around form title and patient block (injected before main table) */
+body.cataract-consent-doc .ot-doc-form-title {
+  margin: 0.9em 0 0.75em !important;
+  padding: 0.2em 0 0.15em;
+  line-height: 1.9 !important;
+}
+body.cataract-consent-doc .ot-patient-frame { margin: 0 0 0.9em; }
+body.cataract-consent-doc .ot-patient-strip .ot-patient-tbl td {
+  padding: 12px 14px !important;
+  line-height: 1.9 !important;
+  vertical-align: top !important;
+}
+body.cataract-consent-doc .ot-pt-stack { line-height: 1.9; }
+body.cataract-consent-doc .ot-pt-stack-gap { margin-top: 10px !important; }
+/* Letterhead grid: omit rule between hospital/address band and doctor row */
+body.cataract-consent-doc .ot-print-letterhead table.ot-header-grid > tbody > tr:first-child > td:not([rowspan]) {
+  border-bottom: none !important;
+}
+body.cataract-consent-doc .ot-print-letterhead table.ot-header-grid > tbody > tr:nth-child(2) > td {
+  border-top: none !important;
+}
+/* Extra rule under patient strip duplicates ot-patient-frame bottom border */
+body.cataract-consent-doc .ot-letterhead-bottom-rule {
+  display: none !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+body.cataract-consent-doc table { width: 100%; border-collapse: collapse; box-sizing: border-box; }
+body.cataract-consent-doc table.cc-main-table {
+  border: none;
+  border-bottom: 1px solid #ada9a9;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* Per-row cell borders so horizontal rules print at page breaks inside the frame */
+body.cataract-consent-doc table.cc-main-table > tbody > tr:not(.cc-print-spacer) > td {
+  border-left: 1px solid #ada9a9;
+  border-right: 1px solid #ada9a9;
+  border-bottom: 1px solid #ada9a9;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body.cataract-consent-doc table.cc-main-table > tbody > tr:first-child > td {
+  border-top: 1px solid #ada9a9;
+  border-bottom: none;
+}
+/* Adjacent cc-main-body rows share one seam; exception when (क) block is forced to next sheet */
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:has(+ tr.cc-body-k-next-page) > td {
+  border-bottom: 1px solid #ada9a9;
+}
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-body-k-next-page > td {
+  border-top: 1px solid #ada9a9;
+}
+/* Adjacent cc-main-body rows share one seam — skip when next row is page-2 break */
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:has(+ tr.cc-main-body-row):not(:has(+ tr.cc-body-k-next-page)) > td {
+  border-bottom: none;
+}
+/* No horizontal rule between surgery heading row and consent list (same visual section) */
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-body-k-next-page:has(.cc-surgery-section-heading):has(+ tr.cc-print-spacer) > td {
+  border-bottom: none;
+}
+/* Top rule closes the frame after spacer (was none — left a visible gap in the box) */
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-consent-surgery-page > td {
+  border-top: 1px solid #ada9a9;
+}
+/* No rule between पहिल्या सही ब्लॉक आणि guarded-prognosis row (एकच खंड) */
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-consent-surgery-page:not(.cc-consent-continuation-row) > td {
+  border-bottom: none;
+}
+/* Guarded-prognosis row: seamless join with row above; bottom rule closes the document frame */
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-consent-continuation-row > td {
+  border-top: none;
+  border-bottom: 2px solid #ada9a9;
+  /* Backup stripe if browser drops cell border */
+  background-image: linear-gradient(#ada9a9, #ada9a9);
+  background-size: 100% 2px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body.cataract-consent-doc .cc-guarded-title {
+  text-align: center !important;
+  font-weight: 700;
+  margin: 0.65em 0 0.25em;
+  line-height: 1.35;
+}
+body.cataract-consent-doc .cc-guarded-sub {
+  text-align: center !important;
+  font-weight: 700;
+  margin: 0 0 0.55em;
+  font-size: 0.95em;
+  line-height: 1.3;
+}
+body.cataract-consent-doc .cc-guarded-block { margin: 0.5em 0 0.65em; }
+body.cataract-consent-doc .cc-sig-grid-3 { display: flex; gap: 16px; width: 100%; box-sizing: border-box; margin: 0.35em 0 0.5em; }
+body.cataract-consent-doc .cc-sig-grid-3 .cc-sig-col { flex: 1; min-width: 0; }
+body.cataract-consent-doc .cc-sig-grid-3 .cc-sig-lbl { white-space: normal; font-size: 0.92em; }
+body.cataract-consent-doc .cc-consent-lead { margin: 0.35em 0 0.5em; }
+body.cataract-consent-doc tr.cc-consent-surgery-page .cc-surgery-browse ol { list-style-type: devanagari; margin-left: 0; padding-left: 1.35em; }
+body.cataract-consent-doc .cc-center-note { text-align: center; margin: 0.45em 0 0.55em; }
+body.cataract-consent-doc .cc-sig-grid-3 .cc-sig-hdr { margin: 0 0 0.35em; font-size: 0.9em; font-weight: 700; text-align: left; line-height: 1.9; }
+body.cataract-consent-doc td,
+body.cataract-consent-doc p:not(.cc-guarded-title):not(.cc-guarded-sub),
+body.cataract-consent-doc li { text-align: justify; line-height: 1.9; }
+body.cataract-consent-doc p[align="center"],
+body.cataract-consent-doc td[align="center"] { text-align: center; }
+body.cataract-consent-doc .cc-surgery-section-heading { margin: 0.15em 0 0.3em; }
+/* शस्त्रक्रियेसाठी संमती heading at top of page 2 */
+body.cataract-consent-doc td .cc-surgery-section-heading { margin: 0.55em 0 0.4em; }
+/* Block flow: flex + flex-grow spacer caused a full blank sheet between consent body and signatures in print */
+body.cataract-consent-doc tr.cc-consent-surgery-page .cc-page2-stretch { display: block; }
+/* Page 2 starts at शस्त्रक्रियेसाठी संमती :-; page 1 has प्रस्तावना through ड) */
+body.cataract-consent-doc tr.cc-body-k-next-page > td {
+  padding-top: 0;
+}
+body.cataract-consent-doc .cc-page2-flexfill {
+  display: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.cataract-consent-doc tr.cc-consent-surgery-page .cc-signature-doc-footer { margin-top: 0.85em; }
+/* Match print frame inset so section dividers can bleed to left/right border */
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-consent-surgery-page > td {
+  box-sizing: border-box;
+  padding-left: 2.5mm;
+  padding-right: 2.5mm;
+}
+/* Horizontal dividers between consent sections (no inner boxes) */
+body.cataract-consent-doc hr.cc-consent-section-divider {
+  border: 0;
+  border-top: 1px solid #222;
+  margin: 14px -2.5mm 16px -2.5mm;
+  height: 0;
+  width: calc(100% + 5mm);
+  max-width: none;
+  box-sizing: border-box;
+}
+body.cataract-consent-doc .cc-bottom-block { margin-top: 0.5em; box-sizing: border-box; display: flex; flex-direction: column; gap: 0; }
+body.cataract-consent-doc .cc-sig-grid { display: flex; gap: 28px; width: 100%; box-sizing: border-box; }
+body.cataract-consent-doc .cc-sig-col { flex: 1; min-width: 0; }
+body.cataract-consent-doc .cc-sig-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 0.75em;
+  line-height: 1.55;
+}
+body.cataract-consent-doc .cc-signature-doc-footer .cc-sig-line {
+  margin-bottom: 1.1em;
+  min-height: 1.35em;
+}
+/* Two-column block (नातेवाईकाची सही / रुग्णाची सही): extra vertical space between rows */
+body.cataract-consent-doc .cc-signature-doc-footer .cc-sig-grid .cc-sig-line {
+  margin-bottom: 1.28em;
+  min-height: 1.45em;
+  line-height: 1.58;
+}
+body.cataract-consent-doc .cc-signature-doc-footer .cc-sig-grid .cc-sig-col > .cc-sig-line:last-child {
+  margin-bottom: 0.55em;
+}
+body.cataract-consent-doc .cc-sig-lbl { white-space: nowrap; flex-shrink: 0; }
+body.cataract-consent-doc .cc-sig-dots {
+  flex: 1; min-width: 2.5em; min-height: 1.15em; border-bottom: 1px dotted #000; display: block;
+}
+body.cataract-consent-doc .cc-footer-doa-date {
+  white-space: nowrap;
+  font-weight: 400;
+  padding-left: 2px;
+}
+body.cataract-consent-doc .cc-doctor-declaration { margin: 0.5em 0 0.15em; padding: 0.85em 0 0; }
+body.cataract-consent-doc .cc-decl-title { text-align: center; font-size: 1.05em; font-weight: 700; margin: 0 0 0.5em; line-height: 1.9; }
+body.cataract-consent-doc .cc-decl-body { text-align: justify; margin: 0.4em 0 0.85em; line-height: 1.9; }
+body.cataract-consent-doc .cc-doc-footer-ledger { width: 100%; box-sizing: border-box; margin-top: 0.15em; padding-bottom: 0.35em; }
+body.cataract-consent-doc .cc-doc-footer-print-wrap { display: block; }
+body.cataract-consent-doc .cc-doc-footer-datesig {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+body.cataract-consent-doc .cc-doc-footer-left {
+  flex: 0 0 auto;
+  max-width: 52%;
+  min-width: 0;
+}
+body.cataract-consent-doc .cc-doc-footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 0;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding-top: 0.35em;
+  box-sizing: border-box;
+}
+body.cataract-consent-doc .cc-doc-footer-ledger .cc-doc-sig-lbl {
+  text-align: right;
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 400;
+}
+body.cataract-consent-doc .cc-doc-footer-names {
+  line-height: 1.25;
+  margin: 0;
+  padding-top: 0;
+}
+body.cataract-consent-doc .cc-date-line {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  gap: 4px;
+  white-space: nowrap;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+body.cataract-consent-doc .cc-date-line > span:first-child {
+  flex-shrink: 0;
+}
+body.cataract-consent-doc .cc-print-tail-compact p {
+  font-size: inherit;
+  line-height: inherit;
+}
+/* Screen: same size as body for intro + main body (incl. complication अ–ड block) */
+body.cataract-consent-doc table.cc-main-table > tbody > tr:first-child > td p,
+body.cataract-consent-doc table.cc-main-table > tbody > tr:first-child > td strong,
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) td p,
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) td li,
+body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) td .cc-print-tail-compact p {
+  font-size: inherit;
+  line-height: inherit;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 7mm 8mm;
+  }
+  html, body { margin: 0 !important; padding: 0 !important; }
+  /* Page 1 (प्रस्तावना through ड)): one font size for every paragraph & list item */
+  body.cataract-consent-doc table.cc-main-table > tbody > tr:first-child > td,
+  body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) > td {
+    font-size: 7.45pt !important;
+    line-height: 2.12 !important;
+  }
+  body.cataract-consent-doc table.cc-main-table > tbody > tr:first-child > td p,
+  body.cataract-consent-doc table.cc-main-table > tbody > tr:first-child > td strong,
+  body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) td p,
+  body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) td li,
+  body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) td .cc-print-tail-compact p {
+    font-size: 7.45pt !important;
+    line-height: 2.12 !important;
+  }
+  /* Readable type + fills page better when content ends mid-sheet */
+  body.cataract-consent-doc {
+    margin: 0 !important;
+    padding: 0 2mm !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    font-size: 7.45pt !important;
+    line-height: 2.05 !important;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.cataract-consent-doc table { width: 100% !important; border-collapse: collapse !important; table-layout: auto !important; height: auto !important; }
+  body.cataract-consent-doc table.cc-main-table {
+    border: none !important;
+    border-bottom: 2px solid #ada9a9 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.cataract-consent-doc table.cc-main-table > tbody > tr {
+    height: auto !important;
+  }
+  body.cataract-consent-doc tr.cc-body-k-next-page {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  body.cataract-consent-doc tr.cc-body-k-next-page > td {
+    font-size: 7.9pt !important;
+    line-height: 1.95 !important;
+    border-top: 1px solid #ada9a9 !important;
+    background-image: linear-gradient(#ada9a9, #ada9a9) !important;
+    background-size: 100% 1px !important;
+    background-position: left top !important;
+    background-repeat: no-repeat !important;
+    background-origin: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.cataract-consent-doc table.cc-main-table > tbody > tr:not(.cc-print-spacer) > td {
+    border-left: 1px solid #ada9a9 !important;
+    border-right: 1px solid #ada9a9 !important;
+    border-bottom: 1px solid #ada9a9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.cataract-consent-doc table.cc-main-table > tbody > tr:first-child > td {
+    border-top: 1px solid #ada9a9 !important;
+    border-bottom: none !important;
+  }
+  body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:has(+ tr.cc-main-body-row):not(:has(+ tr.cc-body-k-next-page)) > td {
+    border-bottom: none !important;
+  }
+  /* Row above (क) still matches :has(+ tr.cc-main-body-row); restore bottom rule at sheet 1 edge */
+  body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-main-body-row:has(+ tr.cc-body-k-next-page) > td {
+    border-bottom: 1px solid #ada9a9 !important;
+    background-image: linear-gradient(#ada9a9, #ada9a9) !important;
+    background-size: 100% 1px !important;
+    background-position: left bottom !important;
+    background-repeat: no-repeat !important;
+    background-origin: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-consent-continuation-row > td {
+    border-top: none !important;
+    border-bottom: 2px solid #ada9a9 !important;
+    background-image: linear-gradient(#ada9a9, #ada9a9) !important;
+    background-size: 100% 2px !important;
+    background-position: left bottom !important;
+    background-repeat: no-repeat !important;
+    background-origin: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    /* Page 2 block: smaller type + room above page bottom */
+    font-size: 6.85pt !important;
+    line-height: 1.88 !important;
+    padding-bottom: 4mm !important;
+  }
+  body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-body-k-next-page:has(.cc-surgery-section-heading):has(+ tr.cc-print-spacer) > td {
+    border-bottom: none !important;
+  }
+  /* First consent block only (not continuation row): top frame + slightly smaller type for signature page */
+  body.cataract-consent-doc table.cc-main-table > tbody > tr.cc-consent-surgery-page:not(.cc-consent-continuation-row) > td {
+    border-top: 1px solid #ada9a9 !important;
+    border-bottom: none !important;
+    font-size: 7.15pt !important;
+    line-height: 1.92 !important;
+  }
+  /* Horizontal inset so borders/text do not clip at printer margins */
+  body.cataract-consent-doc table > tbody > tr > td,
+  body.cataract-consent-doc table table td {
+    padding: 2px 3mm !important;
+    vertical-align: top !important;
+    line-height: 2.05 !important;
+  }
+  body.cataract-consent-doc td,
+  body.cataract-consent-doc p:not(.cc-guarded-title):not(.cc-guarded-sub),
+  body.cataract-consent-doc li {
+    text-align: justify !important;
+  }
+  body.cataract-consent-doc .cc-guarded-title,
+  body.cataract-consent-doc .cc-guarded-sub {
+    text-align: center !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-surgery-browse ol { list-style-type: devanagari !important; }
+  body.cataract-consent-doc ol,
+  body.cataract-consent-doc ul {
+    margin: 0.32em 0 0.34em !important;
+    padding-left: 1.08em !important;
+  }
+  body.cataract-consent-doc li {
+    margin: 0.14em 0 0.16em !important;
+    line-height: 2.05 !important;
+  }
+  body.cataract-consent-doc p:not(.cc-guarded-title):not(.cc-guarded-sub) { margin: 0.32em 0 0.36em !important; line-height: 2.05 !important; }
+  body.cataract-consent-doc .cc-guarded-block { margin: 0.34em 0 0.42em !important; }
+  body.cataract-consent-doc .cc-guarded-title {
+    margin: 0.38em 0 0.18em !important;
+    font-size: 1.06em !important;
+    line-height: 1.32 !important;
+    text-align: center !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  body.cataract-consent-doc .cc-guarded-sub {
+    margin: 0 0 0.36em !important;
+    line-height: 1.28 !important;
+    text-align: center !important;
+    page-break-after: avoid !important;
+  }
+  body.cataract-consent-doc p[align="center"],
+  body.cataract-consent-doc td[align="center"] {
+    text-align: center !important;
+  }
+  body.cataract-consent-doc .ot-print-letterhead { margin: 0 0 4px 0 !important; }
+  body.cataract-consent-doc .ot-print-letterhead table.ot-header-grid > tbody > tr:first-child > td:not([rowspan]) {
+    border-bottom: none !important;
+  }
+  body.cataract-consent-doc .ot-print-letterhead table.ot-header-grid > tbody > tr:nth-child(2) > td {
+    border-top: none !important;
+  }
+  body.cataract-consent-doc .ot-doc-form-title {
+    margin: 5pt 0 4pt !important;
+    padding: 0 !important;
+    font-size: 8.25pt !important;
+    line-height: 2.05 !important;
+  }
+  body.cataract-consent-doc .ot-patient-frame {
+    border: 1px solid #ada9a9 !important;
+    margin: 0 0 3pt !important;
+  }
+  body.cataract-consent-doc .ot-patient-strip { margin: 0 0 0 !important; }
+  body.cataract-consent-doc .ot-patient-strip .ot-patient-tbl td {
+    padding: 4pt 6pt !important;
+    font-size: 7.75pt !important;
+    line-height: 2.05 !important;
+    border-color: #ada9a9 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: 1px solid #ada9a9 !important;
+    border-bottom: 1px solid #ada9a9 !important;
+  }
+  body.cataract-consent-doc .ot-pt-stack-gap { margin-top: 7pt !important; }
+  body.cataract-consent-doc .ot-patient-strip .ot-patient-tbl tr td:last-child { border-right: none !important; }
+  body.cataract-consent-doc .ot-patient-strip .ot-patient-tbl tr:last-child td { border-bottom: none !important; }
+  body.cataract-consent-doc .ot-letterhead-bottom-rule {
+    display: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+  body.cataract-consent-doc .ot-header-grid td,
+  body.cataract-consent-doc .ot-header-grid th { padding: 1px 3px !important; }
+  body.cataract-consent-doc .ot-print-letterhead .ot-header-grid td.ot-logo-cell img,
+  body.cataract-consent-doc .ot-print-letterhead .ot-header-grid .ot-nabh-img {
+    max-height: 38px !important;
+    width: auto !important;
+  }
+  /* Continuation row follows "शस्त्रक्रियेसाठी…" cell; do not use page-break: always here (orphans heading) */
+  body.cataract-consent-doc tr.cc-consent-surgery-page {
+    page-break-before: auto;
+    break-before: auto;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page > td {
+    padding: 1px 2.5mm 0.08em 2.5mm !important;
+    vertical-align: top !important;
+    box-sizing: border-box !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-page2-stretch {
+    display: block !important;
+    min-height: 0 !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-surgery-browse table { page-break-inside: auto; }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-page2-flexfill {
+    display: none !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    flex: none !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-signature-doc-footer {
+    margin-top: 0.42em !important;
+  }
+  body.cataract-consent-doc hr.cc-consent-section-divider {
+    border: 0 !important;
+    border-top: 1px solid #000 !important;
+    margin: 10pt -2.5mm 11pt -2.5mm !important;
+    height: 0 !important;
+    width: calc(100% + 5mm) !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page + tr.cc-consent-continuation-row > td {
+    padding-top: 4pt !important;
+  }
+  /* keep-with-next does not work across <tr>, so do not over-constrain; flow is fixed by tr page-break + flex changes above */
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-surgery-section-heading { margin: 0 0 0.2em !important; }
+  body.cataract-consent-doc tr:not(.cc-consent-surgery-page) td .cc-surgery-section-heading { margin: 0.32em 0 0.2em !important; }
+  body.cataract-consent-doc .cc-center-note { margin: 0.26em 0 0.3em !important; }
+  body.cataract-consent-doc .cc-sig-grid-3 { gap: 11px !important; margin: 0.2em 0 0.28em !important; }
+  body.cataract-consent-doc .cc-sig-grid-3 .cc-sig-hdr { margin: 0 0 0.22em !important; line-height: 1.9 !important; }
+  body.cataract-consent-doc .cc-sig-grid-3 .cc-sig-line { margin-bottom: 0.82em !important; min-height: 1.2em !important; line-height: 1.45 !important; }
+  /* Light gap between major text blocks (same 2 pages; keeps sections readable) */
+  body.cataract-consent-doc tr.cc-print-spacer td {
+    height: auto !important;
+    padding: 0.1em 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+    border: none !important;
+  }
+  body.cataract-consent-doc tr.cc-print-sig-gap td {
+    padding: 3px 2px !important;
+    line-height: 2.05 !important;
+    height: auto !important;
+  }
+  body.cataract-consent-doc table > tbody > tr:last-child td p {
+    margin: 0.18em 0 !important;
+    line-height: 2.05 !important;
+  }
+  /* Main consent row: allow breaks in long footer. Continuation: keep डॉक्टर घोषणा + names on same page */
+  body.cataract-consent-doc tr.cc-consent-surgery-page:not(.cc-consent-continuation-row) .cc-signature-doc-footer { page-break-inside: auto; break-inside: auto; }
+  body.cataract-consent-doc tr.cc-consent-surgery-page:not(.cc-consent-continuation-row) .cc-signature-doc-footer .cc-bottom-block {
+    page-break-inside: auto;
+    break-inside: auto;
+    margin-top: 0 !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-signature-doc-footer,
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-signature-doc-footer .cc-bottom-block {
+    page-break-inside: auto !important;
+    break-inside: auto !important;
+  }
+  body.cataract-consent-doc .cc-doc-footer-ledger {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    padding-bottom: 2mm !important;
+  }
+  body.cataract-consent-doc .cc-doc-footer-print-wrap {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-signature-doc-footer .cc-sig-line {
+    margin-bottom: 0.82em !important;
+    min-height: 1.15em !important;
+    line-height: 1.45 !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-signature-doc-footer .cc-sig-grid { gap: 26px !important; }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-sig-line {
+    margin-bottom: 0.88em !important;
+    min-height: 1.15em !important;
+    line-height: 1.45 !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-signature-doc-footer .cc-sig-grid .cc-sig-line {
+    margin-bottom: 1.12em !important;
+    min-height: 1.38em !important;
+    line-height: 1.58 !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-signature-doc-footer .cc-sig-grid .cc-sig-col > .cc-sig-line:last-child {
+    margin-bottom: 0.55em !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-guarded-title {
+    margin: 0.26em 0 0.08em !important;
+    text-align: center !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-guarded-sub {
+    margin: 0 0 0.18em !important;
+    text-align: center !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-guarded-block p:not(.cc-guarded-title):not(.cc-guarded-sub) {
+    margin: 0.18em 0 !important;
+    line-height: 2.05 !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-signature-doc-footer .cc-doctor-declaration {
+    margin: 0.32em 0 0.06em !important;
+    padding: 0.32em 0 0 !important;
+    border-top: none !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-signature-doc-footer .cc-doctor-declaration {
+    margin: 0.18em 0 0 !important;
+    padding: 0.2em 0 0 !important;
+    border-top: none !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-signature-doc-footer .cc-decl-body {
+    margin: 0.22em 0 0.34em !important;
+    line-height: 2.05 !important;
+    font-size: inherit !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-signature-doc-footer .cc-decl-body {
+    margin: 0.08em 0 0.14em !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-signature-doc-footer .cc-doctor-declaration .cc-decl-title {
+    margin: 0.08em 0 0.26em !important;
+    line-height: 1.9 !important;
+    font-size: 9.05pt !important;
+    font-weight: 700;
+  }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-signature-doc-footer .cc-doctor-declaration .cc-decl-title {
+    margin: 0.04em 0 0.12em !important;
+    font-size: 7.85pt !important;
+  }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-signature-doc-footer .cc-doc-footer-ledger { margin-top: 0.1em !important; }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-signature-doc-footer .cc-doc-footer-ledger { margin-top: 0.35em !important; }
+  body.cataract-consent-doc tr.cc-consent-surgery-page .cc-signature-doc-footer .cc-doc-footer-datesig { align-items: flex-end !important; }
+  body.cataract-consent-doc tr.cc-consent-continuation-row .cc-signature-doc-footer .cc-doc-footer-names {
+    margin: 0 !important;
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+  body.cataract-consent-doc .cc-sig-grid {
+    display: flex;
+    gap: 28px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  body.cataract-consent-doc .cc-sig-col { flex: 1; min-width: 0; }
+  body.cataract-consent-doc .cc-signature-doc-footer .cc-sig-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 0.95em !important;
+    min-height: 1.2em !important;
+    line-height: 1.45 !important;
+  }
+  body.cataract-consent-doc .cc-sig-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 0.9em;
+  }
+  body.cataract-consent-doc .cc-sig-lbl { white-space: nowrap; flex-shrink: 0; }
+  body.cataract-consent-doc .cc-sig-dots {
+    flex: 1;
+    min-width: 2.5em;
+    min-height: 1.15em;
+    border-bottom: 1px dotted #000;
+    display: block;
+  }
+  body.cataract-consent-doc .cc-footer-doa-date {
+    white-space: nowrap !important;
+    font-weight: 400 !important;
+    padding-left: 2px !important;
+  }
+  body.cataract-consent-doc .cc-doctor-declaration { margin: 0.6em 0 0.1em; padding: 0.7em 0 0; }
+  body.cataract-consent-doc .cc-decl-title {
+    text-align: center;
+    font-size: 1.07em;
+    font-weight: 700;
+    margin: 0 0 0.38em;
+    line-height: 1.9;
+  }
+  body.cataract-consent-doc .cc-decl-body {
+    text-align: justify;
+    margin: 0.28em 0 0.52em;
+    line-height: 2.05;
+  }
+  body.cataract-consent-doc .cc-doc-footer-ledger .cc-doc-sig-lbl {
+    text-align: right !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+  }
+  body.cataract-consent-doc .cc-doc-footer-datesig {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  body.cataract-consent-doc .cc-doc-footer-left {
+    flex: 0 0 auto !important;
+    max-width: 52% !important;
+  }
+  body.cataract-consent-doc .cc-doc-footer-right {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    text-align: right !important;
+    gap: 0 !important;
+    flex: 0 0 auto !important;
+    padding-top: 4pt !important;
+    box-sizing: border-box !important;
+  }
+  body.cataract-consent-doc .cc-date-line {
+    display: flex !important;
+    align-items: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  body.cataract-consent-doc .cc-doc-footer-names {
+    text-align: right !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+  }
+  body.cataract-consent-doc .cc-decl-title { text-align: center !important; }
+  body.cataract-consent-doc .cc-sig-dots { border-bottom: 1px dotted #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* CC1 (cataractconsent): single A4 sheet — intro through ड) only */
+  body.cataract-consent-cc1 {
+    font-size: 7.55pt !important;
+    line-height: 1.88 !important;
+  }
+  body.cataract-consent-cc1 table.cc-main-table > tbody > tr:first-child > td,
+  body.cataract-consent-cc1 table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) > td {
+    font-size: 7.55pt !important;
+    line-height: 1.88 !important;
+    padding: 1px 2mm !important;
+  }
+  body.cataract-consent-cc1 table.cc-main-table > tbody > tr:first-child > td p,
+  body.cataract-consent-cc1 table.cc-main-table > tbody > tr:first-child > td strong,
+  body.cataract-consent-cc1 table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) td p,
+  body.cataract-consent-cc1 table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) td li,
+  body.cataract-consent-cc1 table.cc-main-table > tbody > tr.cc-main-body-row:not(.cc-body-k-next-page) td .cc-print-tail-compact p {
+    font-size: 7.55pt !important;
+    line-height: 1.88 !important;
+    margin: 0.22em 0 0.24em !important;
+  }
+  body.cataract-consent-cc1 .cc-print-tail-compact p {
+    margin: 0.2em 0 0.22em !important;
+    line-height: 1.88 !important;
+  }
+  body.cataract-consent-cc1 .ot-print-letterhead {
+    margin: 0 0 2px 0 !important;
+  }
+  body.cataract-consent-cc1 .ot-doc-form-title {
+    margin: 2pt 0 2pt !important;
+    font-size: 8.35pt !important;
+    line-height: 1.78 !important;
+  }
+  body.cataract-consent-cc1 .ot-patient-frame {
+    margin: 0 0 2pt !important;
+  }
+  body.cataract-consent-cc1 .ot-patient-strip .ot-patient-tbl td {
+    padding: 2pt 4pt !important;
+    font-size: 7.65pt !important;
+    line-height: 1.78 !important;
+  }
+  body.cataract-consent-cc1 .ot-pt-stack-gap {
+    margin-top: 4pt !important;
+  }
+  body.cataract-consent-cc1 .ot-print-letterhead .ot-header-grid td.ot-logo-cell img,
+  body.cataract-consent-cc1 .ot-print-letterhead .ot-header-grid .ot-nabh-img {
+    max-height: 32px !important;
+  }
+  body.cataract-consent-cc1 .ot-header-grid td,
+  body.cataract-consent-cc1 .ot-header-grid th {
+    padding: 1px 2px !important;
+  }
+  body.cataract-consent-cc1 .ot-header-grid table.ot-dr-block td {
+    font-size: 0.82em !important;
+    line-height: 1.15 !important;
+    padding: 0 2px !important;
+  }
+}
+</style>
+</head>
+
+<body class="cataract-consent-doc">
+<table class="cc-main-table" width="100%" border="0" cellspacing="0" cellpadding="2">
+  <tr class="cc-main-body-row">
+    <td colspan="2" align="left" valign="top">
+<p><strong>प्रस्तावना :-</strong></p>
+<p>जेव्हा मोतिबिंदूमुळे दृष्टी कमी होते त्यावेळेस मोतिबिंदूचे Operation करण्याबद्दल सल्ला दिला जातो. मोतिबिंदू पिकल्यानंतरच मोतिबिंदूचे Operation करता येते हा समज चुकीचा आहे. मोतिबिंदूच्या शस्त्रक्रियेला (लेन्स सोबत / लेन्स शिवाय) संमती देत असतांना मी घोषित करतो/करते की खालील सांगितलेली माहिती मला पूर्णपणे कळलेली आहे.</p>
+<p><strong>१) पर्यायी उपचार :-</strong></p>
+<p>मोतिबिंदूच्या Operation नंतर दृष्टी परत येण्यासाठी तीन प्रकारच्या पद्धती उपलब्ध आहेत.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;(१) मोतिबिंदूनंतरचा जाडा चष्मा&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(२) Contact Lens&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(३) Intro -Ocular Lens</p>
+<p>मोतिबिंदूच्या विना लेन्स ऑपरेशनच्या नंतर लागणारा चष्मा हा खूप जाडा असतो आणि अशा चष्म्यामुळे ३०% प्रतिमा मोठी दिसते. दुसरा डोळा सामान्य असल्यास अशा चष्म्यामुळे दोन प्रतिमा दिसू शकतात. Contact Lens मुळे प्रतिमा ८% मोठी दिसते आणि Contact Lens हाताळणे कठीण असते. एखाद्या व्यक्तीला Contact Lens सहन सुद्धा होत नाही. डोळ्यामध्ये टाकणाऱ्या भिंगामुळे (Intro - Ocular Lens) प्रतिमा मोठी दिसत नाही. शस्त्रक्रियेद्वारे हा भिंग नेहमीसाठी डोळ्यामध्ये स्थायी स्वरूपात बसवला जातो.</p>
+<p><strong>२) लेन्स (IOL)</strong> हा शस्त्रक्रियेद्वारे डोळ्यामध्ये बसवला जातो. (Laser द्वारे नाही.) टाकलेला लेन्स डोळ्यामध्ये स्थायी स्वरूपात राहतो. कधी कधी lens (IOL) टाकण्याची परवानगी असतांना सुद्धा शल्य चिकित्सक डोळ्यात lens (IOL) बसविणे हानिकारक ठरण्याची शंका निर्माण झाल्यास lens (IOL) न टाकण्याचा निर्णय घेऊ शकतात.</p>
+<p><strong>३)</strong> लेन्स (IOL) चा power मोजण्यासाठी A-Scan अथवा IOL Master चा उपयोग केला जातो. Operation नंतर छोटासा चष्म्याचा नंबर लागणे हे स्वाभाविक असते. Monofocal lens टाकल्यानंतर साधारणतः लांबच बघण्यासाठीचा नंबर कमी लागतो. पण वाचण्यासाठी चष्मा लागतो. (काही रुग्णांमध्ये शल्यचिकित्सक जवळची दृष्टी विनाचष्म्यांनी चांगली राहण्यासाठी स्वतःहून (Minus (-) नंबर ठेवण्याचा निर्णय घेऊ शकतात.)<br />
+&nbsp;&nbsp;Multifocal lens नंतर चष्म्यावर अवलंबून राहण्याचे प्रमाण कमी होते. पण छोटासा नंबर लागणे स्वाभाविक असते. साधारणतः या व्यक्तींना दोन भागाच्या चष्म्यांची गरज पडत नाही. या lens नंतर contrast vision थोडी कमी राहू शकते आणि शस्त्रक्रियेनंतर उजेडाभोवती वलय (Glare &amp; Haloes) दिसू शकतात.<br />
+&nbsp;&nbsp;ज्या व्यक्तींना cylindrical Number असतो अशा व्यक्तींना सामान्य Lens टाकल्यानंतर Axis चा नंबर लागणे (Cylindrical) स्वाभाविक असते. मोतिबिंदूचे Operation चा उद्देश डोळ्यातील धुरकट झालेले लेन्स काढून त्या ठिकाणी Artificial Lens टाकणे असते. चष्म्याचा नंबर पूर्णपणे काढणे हा उद्देश नसतो.</p>
+<p><strong>४)</strong> यशस्वी मोतिबिंदूच्या शस्त्रक्रियेनंतर येणारी दृष्टी ही मागच्या रेटीनांच्या स्थितीवर अवलंबून असते. जास्त असलेल्या मोतिबिंदूमुळे आधुनिक उपकरणांनी तपासणी करून सुद्धा मागच्या रेटीनाची स्थिती सामान्य आहे अशी खात्री करणे कठीण असते. मोतिबिंदू जात असलेल्या डोळ्यांमध्ये रेटीनाची स्थिती आणि शस्त्रक्रियेनंतर येणारी दृष्टी याचा कयास लावणे कठीण असू शकते.</p>
+<p><strong>५)</strong> आधुनिक उपकरणांमुळे आणि मायक्रोस्कोपीक शस्त्रक्रियेमुळे Complication ची संभावना ही फार कमी आहे. आणि झाल्यास साधारणतः औषधाद्वारे अथवा शल्यचिकित्सेद्वारे याचा उपचार करता येतो.</p>
+<div class="cc-print-tail-compact">
+<p>शस्त्रक्रियेनंतर पूर्णपणे दृष्टी जाण्याची संभावना ०.५% पेक्षा पण कमी असते. परंतु मानक पुस्तकांमध्ये सांगितल्याप्रमाणे खालील प्रकारची Complication शस्त्रक्रियेनंतर उद्भवू शकतात.</p>
+<p><strong>अ)</strong> Operation नंतर Lens च्या मागील पडद्यात धुरकटपणा आल्यास दृष्टी कमी होऊ शकते व त्यासाठी Yag Laser करण्याची गरज पडू शकते.</p>
+<p><strong>ब)</strong> डोळ्यांमध्ये रक्त उतरणे (Bleeding), लेन्स चा मागचा पडदा फाटणे (Posterior capsular Rent), मोतिबिंदू डोळ्याच्या मागच्या भागात पडणे (Nucleus Drop) जखम leak होणे (wound leakage), डोळ्यामध्ये सूज येणे (Uveitis), डोळ्यामधील बुबुळ खराब होणे (corneal decompensation), काचबिंदू होणे (glaucoma), Retina वर सूज येणे (Cystoid Macular oedama), Retina सरकणे (RD), भिंग सरकणे (IOL Dislocation/ IOL Decentration), डोळ्यामध्ये Infection होणे. (Endophthalmitis) या प्रकारचे complications उद्भवू शकतात. Lens जागेवरून सरकल्यास परत शस्त्रक्रिया करून जागेवर बसविण्याची गरज पडू शकते अथवा Lens काढण्याची पण गरज पडू शकते. जंतु संक्रमण न होण्याची पूर्णपणे काळजी घेऊन सुद्धा जंतु संक्रमणाची (Endophthalmitis) शक्यता नाकारता येत नाही. Operation नंतर दृष्टी कमी होण्याचा धोका नाकारता येत नाही.</p>
+<p><strong>क)</strong> कधीकधी मोतिबिंदूचे Operation phaco surgery द्वारे करण्याचे ठरविलेले असतांना सुद्धा, शल्यचिकित्सकाला या पद्धतीचा धोका वाटल्यास तो साध्या पद्धतीने (Extra capsular cataract surgery) करण्याचा निर्णय घेऊ शकतो.</p>
+<p><strong>ड) सामान्य Complication -</strong> स्थानिक बधिरिकरणाच्या पद्धतीमध्ये जिवाला धोका उद्भवण्याची शक्यता ही ०.५% पेक्षाही कमी असते. ही शक्यता ज्या व्यक्तींना मधुमेह (DM), उच्च रक्तदाब (HT), हृदयाचा आजार अथवा बाकी काही आजारांमुळे वाढू शकते. औषधाची Reaction होण्याचा धोका नाकारता येत नाही. प्रत्येक Complication चा उल्लेख करणे हे अशक्य आहे. व त्यामुळे ही Complication ची यादी संपूर्ण असणे शक्य नाही.</p>
+</div>
+    </td>
+  </tr>
+  <tr class="cc-main-body-row cc-body-k-next-page">
+    <td colspan="2" align="left" valign="top">
+<p class="cc-surgery-section-heading"><strong>शस्त्रक्रियेसाठी संमती :-</strong></p>
+    </td>
+  </tr>
+  <tr class="cc-print-spacer">
+    <td colspan="2" align="left" valign="top">&nbsp;</td>
+  </tr>
+  <tr class="cc-consent-surgery-page">
+    <td colspan="2" align="left" valign="top"><div class="cc-page2-stretch">
+      <div class="cc-surgery-browse"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td align="left" valign="top"><ol>
+          <li>&#2350;&#2368; &#2351;&#2366;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2337;&#2377;.  &#2346;&#2381;&#2352;&#2357;&#2367;&#2339; &#2357;&#2381;&#2351;&#2357;&#2361;&#2366;&#2352;&#2375;/&#2337;&#2377;. &#2344;&#2367;&#2340;&#2366; &#2357;&#2381;&#2351;&#2357;&#2361;&#2366;&#2352;&#2375; &#2351;&#2366;&#2306;&#2344;&#2366; &#2357; &#2340;&#2381;&#2351;&#2366;&#2306;&#2330;&#2381;&#2351;&#2366; &#2360;&#2366;&#2361;&#2351;&#2381;&#2351;&#2325;&#2366;&#2306;&#2344;&#2366; &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2313;&#2332;&#2357;&#2381;&#2351;&#2366; /  &#2337;&#2366;&#2357;&#2381;&#2351;&#2366; &#2337;&#2379;&#2355;&#2381;&#2351;&#2366;&#2330;&#2375; &#2350;&#2379;&#2340;&#2368;&#2348;&#2367;&#2306;&#2342;&#2370;&#2330;&#2368; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2360;&#2336;&#2368; &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340; &#2310;&#2361;&#2379;&#2340;. </li>
+        </ol>
+          &#2313;&#2346;&#2330;&#2366;&#2352;&#2366;  &#2342;&#2352;&#2350;&#2381;&#2351;&#2366;&#2344; &#2357; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375; &#2342;&#2352;&#2350;&#2381;&#2351;&#2366;&#2344; &#2357;&#2375;&#2355;&#2375;&#2357;&#2352; &#2313;&#2342;&#2381;&#2349;&#2357;&#2339;&#2366;&#2353;&#2381;&#2351;&#2366; &#2360;&#2350;&#2360;&#2381;&#2351;&#2375;&#2357;&#2352; / &#2309;&#2337;&#2330;&#2339;&#2368;&#2357;&#2352; &#2337;&#2377;&#2325;&#2381;&#2335;&#2352;&#2366;&#2306;&#2344;&#2366;  &#2346;&#2352;&#2367;&#2360;&#2381;&#2341;&#2367;&#2340;&#2368; &#2346;&#2381;&#2352;&#2350;&#2366;&#2339;&#2375; &#2313;&#2346;&#2330;&#2366;&#2352; &#2357; &#2360;&#2366;&#2306;&#2327;&#2368;&#2340;&#2354;&#2381;&#2351;&#2366;&#2358;&#2367;&#2357;&#2366;&#2351; &#2357;&#2375;&#2327;&#2355;&#2368; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2310;&#2357;&#2358;&#2381;&#2351;&#2325;&#2340;&#2366;  &#2349;&#2366;&#2360;&#2370; &#2358;&#2325;&#2340;&#2375; &#2351;&#2366;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2350;&#2368; &#2309;&#2358;&#2368; &#2346;&#2352;&#2367;&#2360;&#2381;&#2341;&#2367;&#2340;&#2368; &#2344;&#2367;&#2352;&#2381;&#2350;&#2366;&#2339; &#2333;&#2366;&#2354;&#2381;&#2351;&#2366;&#2360; &#2357;&#2375;&#2327;&#2355;&#2381;&#2351;&#2366; &#2346;&#2381;&#2352;&#2325;&#2366;&#2352;&#2330;&#2375; &#2313;&#2346;&#2330;&#2366;&#2352; &#2309;&#2341;&#2357;&#2366;  &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340;&#2379; &#2310;&#2361;&#2375;.
+<ol>
+            <li>&#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366;&#2330;&#2368;  &#2357;&#2367;&#2343;&#2368; &#2313;&#2342;&#2381;&#2342;&#2375;&#2358; &#2357; &#2340;&#2381;&#2351;&#2366;&#2360;&#2366;&#2336;&#2368; &#2346;&#2352;&#2381;&#2351;&#2366;&#2351;&#2368; &#2313;&#2346;&#2330;&#2366;&#2352; &#2351;&#2366;&#2348;&#2366;&#2348;&#2340; &#2350;&#2354;&#2366; &#2346;&#2369;&#2352;&#2381;&#2339; &#2350;&#2366;&#2361;&#2367;&#2340;&#2368; &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2340; &#2310;&#2354;&#2368; &#2310;&#2361;&#2375; &#2357;  &#2340;&#2368; &#2350;&#2354;&#2366; &#2357;&#2381;&#2351;&#2357;&#2360;&#2381;&#2341;&#2367;&#2340; &#2360;&#2350;&#2332;&#2354;&#2368; &#2310;&#2361;&#2375;. </li>
+            <li>&#2350;&#2354;&#2366;/&#2310;&#2350;&#2381;&#2361;&#2366;&#2354;&#2366;  &#2310;&#2332;&#2366;&#2352;&#2346;&#2339;&#2366;&#2348;&#2342;&#2381;&#2342;&#2354; / &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366;&#2344;&#2306;&#2340;&#2352; &#2346;&#2370;&#2352;&#2381;&#2339; &#2342;&#2367;&#2360;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2325;&#2367;&#2306;&#2357;&#2366; &#2360;&#2381;&#2357;&#2360;&#2381;&#2341; &#2361;&#2379;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2358;&#2366;&#2360;&#2381;&#2357;&#2340;&#2368;  &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2340; &#2310;&#2354;&#2375;&#2354;&#2368; &#2344;&#2366;&#2361;&#2368; &#2357; &#2340;&#2381;&#2351;&#2366;&#2348;&#2366;&#2348;&#2340; &#2350;&#2366;&#2333;&#2368; &#2325;&#2360;&#2354;&#2368;&#2361;&#2368; &#2340;&#2325;&#2381;&#2352;&#2366;&#2352; &#2352;&#2366;&#2361;&#2339;&#2366;&#2352; &#2344;&#2366;&#2361;&#2368;. </li>
+            <li>&#2310;&#2357;&#2358;&#2381;&#2351;&#2325;&#2340;&#2375;&#2344;&#2369;&#2360;&#2366;&#2352; Local Anasthesia (&#2347;&#2325;&#2381;&#2340; &#2337;&#2379;&#2355;&#2366; &#2344;&#2367;&#2352;&#2381;&#2332;&#2367;&#2357; &#2325;&#2352;&#2339;&#2375;) &#2325;&#2367;&#2306;&#2357;&#2366; General Anasthesia (&#2346;&#2369;&#2352;&#2381;&#2339;  &#2348;&#2375;&#2358;&#2369;&#2342;&#2381;&#2343; &#2325;&#2352;&#2339;&#2375;) &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2330;&#2366; &#2310;&#2350;&#2381;&#2361;&#2368; &#2337;&#2377;&#2325;&#2381;&#2335;&#2352;&#2366;&#2306;&#2344;&#2366; &#2309;&#2343;&#2367;&#2325;&#2366;&#2352; &#2342;&#2367;&#2354;&#2366; &#2310;&#2361;&#2375;. &#2348;&#2375;&#2358;&#2369;&#2342;&#2381;&#2343;&#2325;&#2352;&#2339;&#2366;&#2330;&#2375; &#2325;&#2366;&#2350;  &#2332;&#2379;&#2326;&#2368;&#2350;&#2346;&#2370;&#2352;&#2381;&#2339; &#2309;&#2360;&#2354;&#2375; &#2340;&#2352;&#2368; &#2342;&#2369;&#2326;&#2339;&#2381;&#2351;&#2366;&#2346;&#2366;&#2360;&#2370;&#2344; &#2310;&#2352;&#2366;&#2350; &#2350;&#2367;&#2355;&#2339;&#2381;&#2351;&#2366;&#2360;&#2366;&#2336;&#2368; &#2350;&#2368;/ &#2310;&#2350;&#2381;&#2361;&#2368; &#2348;&#2375;&#2358;&#2369;&#2342;&#2381;&#2343; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2360;  &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340; &#2310;&#2361;&#2379;&#2340;. </li>
+          </ol>
+          &#2348;&#2343;&#2367;&#2352;&#2368;&#2325;&#2352;&#2339;  &#2340;&#2332;&#2381;&#2334; &#2357; &#2348;&#2375;&#2358;&#2369;&#2342;&#2381;&#2343; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2330;&#2381;&#2351;&#2366; &#2346;&#2342;&#2381;&#2343;&#2340;&#2368;&#2348;&#2342;&#2381;&#2342;&#2354; &#2350;&#2354;&#2366; / &#2310;&#2350;&#2381;&#2361;&#2366;&#2354;&#2366; &#2360;&#2306;&#2346;&#2369;&#2352;&#2381;&#2339; &#2350;&#2366;&#2361;&#2367;&#2340;&#2368; &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2340; &#2310;&#2354;&#2368;  &#2310;&#2361;&#2375;. &#2351;&#2366; &#2346;&#2342;&#2381;&#2343;&#2340;&#2368;&#2340; &#2309;&#2344;&#2375;&#2325; &#2309;&#2337;&#2330;&#2339;&#2368; (Complication)  &#2313;&#2342;&#2381;&#2349;&#2357;&#2370; &#2358;&#2325;&#2340;&#2366;&#2340;. <br />
+  &#2313;&#2342;&#2366;&#2361;&#2352;&#2339;&#2366;&#2352;&#2381;&#2341; :- &#2358;&#2381;&#2357;&#2360;&#2344;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2340; &#2309;&#2337;&#2341;&#2355;&#2366;, &#2324;&#2359;&#2343;&#2366;&#2330;&#2375; &#2342;&#2369;&#2359;&#2381;&#2346;&#2352;&#2367;&#2339;&#2366;&#2350;, &#2346;&#2325;&#2381;&#2359;&#2346;&#2366;&#2340;, &#2350;&#2375;&#2306;&#2342;&#2369;  &#2352;&#2325;&#2381;&#2340;&#2360;&#2381;&#2340;&#2381;&#2352;&#2366;&#2357;, &#2361;&#2371;&#2342;&#2351; &#2357; &#2347;&#2369;&#2347;&#2381;&#2347;&#2369;&#2360; &#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2348;&#2306;&#2342; &#2346;&#2337;&#2339;&#2375; &#2357;/&#2357;&#2366; &#2350;&#2371;&#2340;&#2381;&#2351;&#2369;  &#2340;&#2360;&#2375;&#2330; &#2360;&#2381;&#2357;&#2352;&#2346;&#2375;&#2335;&#2368; &#2326;&#2352;&#2366;&#2348; &#2361;&#2379;&#2339;&#2375;. &#2342;&#2366;&#2340; &#2325;&#2367;&#2306;&#2357;&#2366; &#2337;&#2379;&#2325;&#2381;&#2351;&#2366;&#2354;&#2366; &#2332;&#2326;&#2350;&#2366; &#2361;&#2379;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2358;&#2325;&#2381;&#2351;&#2340;&#2366; &#2309;&#2360;&#2339;&#2375;.
+<ol>
+            <li>&#2350;&#2368; &#2310;&#2357;&#2358;&#2381;&#2351;&#2325;  &#2309;&#2360;&#2339;&#2366;&#2353;&#2381;&#2351;&#2366; &#2324;&#2359;&#2343;&#2366;&#2306;&#2344;&#2366; &#2357; Infusions &#2354;&#2366; &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2351;&#2366;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340;&#2379; &#2310;&#2361;&#2375;. </li>
+            <li>&#2350;&#2368; &#2357;&#2376;&#2332;&#2381;&#2334;&#2366;&#2344;&#2367;&#2325;  &#2325;&#2367;&#2306;&#2357;&#2366; &#2358;&#2376;&#2325;&#2381;&#2359;&#2339;&#2367;&#2325; &#2313;&#2342;&#2381;&#2342;&#2375;&#2358;&#2366;&#2360;&#2366;&#2336;&#2368; &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2354;&#2366; &#2342;&#2369;&#2360;&#2353;&#2381;&#2351;&#2366;&#2354;&#2366; &#2348;&#2328;&#2369; &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; Photo &#2325;&#2366;&#2338;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368;  &#2357; T.V. &#2357;&#2352; &#2346;&#2381;&#2352;&#2360;&#2366;&#2352;&#2368;&#2340; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340;&#2379; &#2310;&#2361;&#2375;. (&#2351;&#2366;&#2350;&#2343;&#2381;&#2351;&#2375; &#2350;&#2366;&#2333;&#2366; &#2346;&#2352;&#2367;&#2330;&#2351; &#2346;&#2381;&#2352;&#2325;&#2335; &#2344;  &#2361;&#2379;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2309;&#2335; &#2352;&#2366;&#2361;&#2368;&#2354;.) </li>
+            <li>&#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2342;&#2352;&#2350;&#2381;&#2351;&#2366;&#2344;  &#2325;&#2366;&#2338;&#2354;&#2375;&#2354;&#2381;&#2351;&#2366; &#2358;&#2352;&#2368;&#2352;&#2366;&#2330;&#2381;&#2351;&#2366; &#2349;&#2366;&#2327;&#2366;&#2340; &#2325;&#2367;&#2306;&#2357;&#2366; &#2313;&#2340;&#2325; (Tissue)  &#2354;&#2366; &#2350;&#2366;&#2344;&#2325; &#2346;&#2342;&#2381;&#2343;&#2340;&#2368;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2357;&#2367;&#2354;&#2381;&#2361;&#2375;&#2357;&#2366;&#2335; &#2354;&#2366;&#2357;&#2339;&#2381;&#2351;&#2366;&#2330;&#2375;  &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340;&#2379; &#2310;&#2361;&#2375;. </li>
+          </ol>
+          &#2326;&#2366;&#2354;&#2368;&#2354; &#2360;&#2361;&#2368; &#2325;&#2352;&#2339;&#2366;&#2352;&#2366; (&#2352;&#2369;&#2327;&#2381;&#2339; &#2325;&#2367;&#2306;&#2357;&#2366; &#2352;&#2370;&#2327;&#2381;&#2339;&#2366;&#2306;&#2330;&#2375; &#2332;&#2357;&#2355;&#2330;&#2375; &#2344;&#2366;&#2340;&#2375;&#2357;&#2366;&#2312;&#2325;) &#2351;&#2366;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2360;&#2306;&#2349;&#2366;&#2357;&#2367;&#2340; Complication &#2310;&#2339;&#2367; &#2342;&#2371;&#2359;&#2381;&#2335;&#2368; &#2325;&#2350;&#2368; &#2351;&#2375;&#2339;&#2381;&#2351;&#2366;&#2330;&#2381;&#2351;&#2366;  &#2346;&#2369;&#2357;&#2325;&#2354;&#2381;&#2346;&#2344;&#2375;&#2330;&#2368; &#2360;&#2306;&#2346;&#2369;&#2352;&#2381;&#2339; &#2350;&#2366;&#2361;&#2367;&#2340;&#2368; &#2309;&#2360;&#2369;&#2344; &#2360;&#2369;&#2342;&#2381;&#2343;&#2366; &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2313;&#2332;&#2357;&#2366; / &#2337;&#2366;&#2357;&#2366; &#2337;&#2379;&#2355;&#2381;&#2351;&#2366;&#2330;&#2381;&#2351;&#2366; (Operation) &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2330;&#2368; &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340; &#2310;&#2361;&#2375;.  &#2350;&#2368; &#2346;&#2381;&#2352;&#2350;&#2366;&#2339;&#2367;&#2340; &#2325;&#2352;&#2340;&#2379; &#2325;&#2368;, &#2350;&#2368; &#2361;&#2367;  &#2351;&#2366;&#2342;&#2368;, &#2360;&#2306;&#2350;&#2340;&#2368;&#2346;&#2340;&#2381;&#2352; &#2346;&#2369;&#2352;&#2381;&#2339; &#2357;&#2366;&#2330;&#2354;&#2375;  &#2310;&#2361;/&#2357;&#2366;&#2330;&#2369;&#2344; &#2342;&#2366;&#2326;&#2357;&#2354;&#2375; &#2310;&#2361;&#2375; &#2310;&#2339;&#2367; &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2350;&#2366;&#2340;&#2371;&#2349;&#2366;&#2359;&#2375;&#2340; &#2350;&#2354;&#2366; &#2360;&#2350;&#2332;&#2366;&#2357;&#2369;&#2344; &#2360;&#2366;&#2306;&#2327;&#2368;&#2340;&#2354;&#2381;&#2351;&#2366; &#2327;&#2375;&#2354;&#2375; &#2310;&#2361;&#2375;. &#2350;&#2368;  &#2360;&#2361;&#2368; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2310;&#2343;&#2368; &#2360;&#2352;&#2381;&#2357; &#2326;&#2366;&#2354;&#2368; &#2332;&#2366;&#2327;&#2366; &#2349;&#2352;&#2354;&#2381;&#2351;&#2366; &#2310;&#2361;&#2375;&#2340;. &#2357;&#2366;&#2325;&#2381;&#2351; &#2346;&#2369;&#2352;&#2381;&#2339; &#2354;&#2367;&#2361;&#2367;&#2354;&#2368; &#2310;&#2361;&#2375;&#2340;; &#2310;&#2357;&#2358;&#2381;&#2351;&#2325;&#2340;&#2366; &#2344;&#2360;&#2354;&#2375;&#2354;&#2381;&#2351;&#2366; &#2327;&#2379;&#2359;&#2381;&#2335;&#2368; &#2326;&#2379;&#2337;&#2354;&#2381;&#2351;&#2366; &#2310;&#2361;&#2375;&#2340;. &#2337;&#2377;&#2325;&#2381;&#2335;&#2352;&#2366;&#2306;&#2344;&#2368;  &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2360;&#2352;&#2381;&#2357; &#2346;&#2381;&#2352;&#2358;&#2381;&#2344;&#2366;&#2306;&#2330;&#2368; &#2360;&#2350;&#2366;&#2343;&#2366;&#2344;&#2325;&#2366;&#2352;&#2325; &#2313;&#2340;&#2381;&#2340;&#2352; &#2342;&#2367;&#2354;&#2368; &#2310;&#2361;&#2375;&#2340;.</td>
+          <p class="cc-center-note">डॉक्टरांनी माझ्या सर्व प्रश्नांची समाधानकारक उत्तर दिली आहेत.</p>
+        </tr>
+    </table>
+        </div>
+        <div class="cc-page2-flexfill" aria-hidden="true"></div>
+        <div class="cc-signature-doc-footer">
+      <div class="cc-bottom-block">
+        
+        <div class="cc-sig-grid-3">
+          <div class="cc-sig-col">
+            <p class="cc-sig-hdr">नातेवाईक / साक्षीदार</p>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">सही</span></div>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नाव</span><span class="cc-sig-dots" role="presentation"></span></div>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नाते</span><span class="cc-sig-dots" role="presentation"></span></div>
+          </div>
+          <div class="cc-sig-col">
+            <p class="cc-sig-hdr">नातेवाईक / साक्षीदार</p>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">सही</span></div>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नाव</span><span class="cc-sig-dots" role="presentation"></span></div>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नाते</span><span class="cc-sig-dots" role="presentation"></span></div>
+          </div>
+          <div class="cc-sig-col">
+            <p class="cc-sig-hdr">रुग्णांची / रुग्णांनी नामांकित केलेली व्यक्ती</p>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">सही</span></div>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नाव</span><span class="cc-sig-dots" role="presentation"></span></div>
+          </div>
+        </div>
+      </div>
+        </div>
+      <hr class="cc-consent-section-divider" />
+      </div>
+    </td>
+  </tr>
+  <tr class="cc-consent-surgery-page cc-consent-continuation-row">
+    <td colspan="2" align="left" valign="top">
+      <div class="cc-page2-stretch">
+        <div class="cc-signature-doc-footer">
+          <div class="cc-bottom-block">
+            <div class="cc-guarded-block">
+          <p class="cc-guarded-title">शस्त्रक्रियेनंतर कमी दृष्टी येण्याचा अंदाज असणाऱ्या रुग्णांची संमती</p>
+          <p class="cc-guarded-sub">(Informed consent for guarded prognosis)</p>
+          <p>डॉक्टरांनी मला Operation नंतर दृष्टी कमी येणार याबद्दल आधीच सांगितलेले आहे. शस्त्रक्रियेनंतर दृष्टी कमी / खूप कमी / अजिबात नाही येण्याची डॉक्टरांनी मला पूर्ण कल्पना दिली आहे. याचे कारण खालीलप्रमाणे सांगितले गेले आहे.</p>
+          <p>आघात (Trauma) मधुमेहामुळे खराब झालेला मागचा पडदा (Diabetic Retinopathy) काचबिंदू (glaucoma) मायोपिया (Myopia) डोळ्यामध्ये येणाऱ्या सुजेचा आजार (Uveitis) वयानुसार होणारी पडद्याची खराबी (Age Related Macular Degeneration) मागचा पडदा जागेवरून सरकणे (Retinal Detachment) जागेवर सरकलेला मोतीबिंदू अथवा भिंग (Dislocated Lens or IOL) डोळ्याचे गंभीर संक्रमण (Infection).</p>
+            </div>
+            <div class="cc-sig-grid">
+          <div class="cc-sig-col">
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नातेवाईकाची सही</span></div>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नांव/नाते</span><span class="cc-sig-dots" role="presentation"></span></div>
+          </div>
+          <div class="cc-sig-col">
+            <div class="cc-sig-line"><span class="cc-sig-lbl">रुग्णाची सही</span></div>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नांव</span><span class="cc-sig-dots" role="presentation"></span></div>
+          </div>
+            </div>
+            <hr class="cc-consent-section-divider" />
+            <div class="cc-doctor-declaration">
+          <h3 class="cc-decl-title">डॉक्टरांचे द्वारा घोषणा</h3>
+          <p class="cc-decl-body">मी घोषणा करतो की, मी करण्यात येणारी उपचार पद्धती व शस्त्रक्रिया यांच्या परिणामांविषयी आणि कार्यपद्धतीविषयी माहिती दिली आहे आणि या रुग्णाशी संबंधित Complication बद्दल चर्चा केली आहे. मी रुग्णाला प्रश्न विचारण्याचा वेळ दिला आहे आणि त्याचे समाधानकारक उत्तर दिले आहे.</p>
+          <div class="cc-doc-footer-ledger">
+            <div class="cc-doc-footer-print-wrap">
+            <div class="cc-doc-footer-datesig">
+              <div class="cc-doc-footer-left">
+                <div class="cc-date-line"><span>तारीख&nbsp;:</span><span class="cc-footer-doa-date">__OT_DOC_DOA_DATE__</span></div>
+              </div>
+              <div class="cc-doc-footer-right">
+                <br><br><br>
+                <!-- <div class="cc-doc-sig-lbl">डॉक्टरची सही</div> -->
+                <div class="cc-doc-footer-names">डॉ. प्रविण व्यवहारे / डॉ. निता व्यवहारे</div>
+              </div>
+            </div>
+            </div>
+          </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

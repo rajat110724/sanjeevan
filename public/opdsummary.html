@@ -1,0 +1,637 @@
+
+<!DOCTYPE>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Patient Summary</title>
+<style type="text/css">
+<!--
+body {
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+</style>
+<style>
+.tblborder {
+  border: 1px solid #ada9a9;
+  border-collapse: collapse;
+}
+.alltextfont {
+	font-family: arial;
+	font-size: 11px;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	
+	color: #4C4C4C;
+}
+.smalltextfont {
+	font-family: arial;
+	font-size: 9px;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	
+	color: #000000;
+}
+.addrfont {
+	font-family: "arial";
+	font-size: 10pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	
+	color: #000000;
+}
+.tophdfnt {
+	font-family: "arial";
+	font-size: 14pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+
+	color: #000000;
+	letter-spacing: 0.3mm;
+}
+ .thbrd{
+  border: 1px solid #ada9a9;
+  border-collapse: collapse;
+}
+
+ .tdbrd{
+	border: 1px solid #ada9a9;
+	border-collapse: collapse;
+	font-family: "arial";
+	font-size: 11pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #070500;
+	word-spacing: normal;
+	letter-spacing: 0.2mm;
+}
+.txtfundus{
+	
+	border-collapse: collapse;
+	font-family: "arial";
+	font-size: 10pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #4C4C4C;
+	word-spacing: normal;
+	letter-spacing: 0.2mm;
+}
+.txtallvalues{
+	border: 1px solid #ada9a9;
+	border-collapse: collapse;
+	font-family: "arial";
+	font-size: 10pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #070500;
+	word-spacing: normal;
+	
+}
+.txtdegree{
+	
+	border-collapse: collapse;
+	font-family: "arial";
+	font-size: 8pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #424242;
+	word-spacing: normal;
+	
+}
+.txtallheading {
+	font-family: "arial";
+	font-size: 9pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	
+	color: #000000;
+	
+}
+.txtdrname {
+	font-family: "arial";
+	font-size: 9pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	
+	color: #000000;
+	
+}
+.txtnabhlogo {
+	font-family: "arial";
+	font-size: 7pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	letter-spacing: 0.2mm
+	color: #000000;
+	letter-spacing: 0.3mm;
+}
+.tdbrd1 {border: 1px solid #ada9a9;
+  border-collapse: collapse;
+  font-family: arial;
+	font-size: 11px;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	
+	color: #4C4C4C;
+}
+.singleline {
+	border-left-width: 1px;
+	border-left-style: solid;
+	border-left-color: #ada9a9;
+}
+
+@media    print {
+        @page    {
+            margin-top: 0px;
+            margin-left: 0px;
+            margin-right: 0px;
+            margin-bottom: 0px;
+        }
+
+        @page    :footer {
+            display: none
+        }
+
+        .noPrint {
+            display: none;
+        }
+
+        @page    :header {
+            display: none
+        }
+    }
+
+    @media    print {
+        a[href]:after {
+            content: none !important;
+        }
+    }
+.style4 {border: 1px solid #ada9a9; border-collapse: collapse; font-family: "verdana"; font-size: 12pt; font-style: normal; line-height: normal; font-weight: bold; font-variant: normal; color: #070500; word-spacing: normal; }
+.style5 {border: 1px solid #ada9a9; border-collapse: collapse; font-family: "verdana"; font-size: 10pt; font-style: normal; line-height: normal; font-weight: bold; font-variant: normal; color: #070500; word-spacing: normal; }
+.style6 {border: 1px solid #ada9a9; border-collapse: collapse; font-family: "verdana"; font-size: 10pt; font-style: normal; line-height: normal; font-weight: bold; font-variant: normal; color: #070500; word-spacing: normal; letter-spacing: 0.2mm; }
+.style7 {font-family: "verdana"; font-size: 9pt; font-style: normal; line-height: normal; font-weight: bold; font-variant: normal; color: #000000; }
+</style>
+</head>
+
+<body>
+<div id="please_wait" class="password-tog-info" style="
+    text-align: center;
+    padding-top: 70px;display:none;">Please Wait... <img src="http://127.0.0.1:8000/preload.gif" style="width: 30px;height: 30px;"></div>
+    <table width="98%" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="1158" id="showvisitrec"><table width="100%" border="0" align="left" cellpadding="2" cellspacing="2">
+      <tr>
+        <td colspan="3" align="left" valign="top"><table width="100%" border="0" align="center" cellpadding="4" cellspacing="0" class="tblborder">
+            <tr style="border:1px; color:#333333">
+              <td width="21%" align="left" valign="middle" class="tdbrd">Name/Age/Gender</td>
+              <td width="33%" align="left" valign="middle" class="style4"><strong>Mr. Rajat P Dhanwalkar / 28 / Male </strong></td>
+              <td width="8%" align="left" valign="middle" class="tdbrd">MRD No</td>
+              <td width="9%" align="center" valign="middle" class="txtallvalues">1</td>
+              <td width="8%" align="center" valign="middle" class="tdbrd">Date</td>
+              <td width="21%" align="center" valign="middle" class="style5">13/09/2022</td>
+            </tr>
+        </table></td>
+      </tr>
+      <tr>
+        <td width="602" align="left" valign="top"><table width="100%" border="0" align="center" cellpadding="2" cellspacing="0">
+            <tr>
+              <td align="left" valign="top">&nbsp;</td>
+            </tr>
+            <tr>
+              <td align="left" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="4" class="tdbrd1">
+                  <tr>
+                    <td height="45" align="left" valign="top" class="tdbrd">Complaints</td>
+                    <td align="left" valign="top" class="txtallvalues"></td>
+                  </tr>
+                  <tr>
+                    <td height="45" align="left" valign="top" class="tdbrd">Ocular History</td>
+                    <td width="79%" align="left" valign="top" class="txtallvalues"></td>
+                  </tr>
+                  <tr>
+                    <td height="45" align="left" valign="top" class="tdbrd">Medical &amp; Other History</td>
+                    <td align="left" valign="top" class="txtallvalues">                                                                                                                                                                  </td>
+                  </tr>
+              </table></td>
+            </tr>
+            
+            <tr>
+              <td align="left" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="4" >
+                <tr >
+                  <td width="20%"  class="txtfundus"><strong>Visual Acuity </strong></td>
+                  <td width="40%" align="center" valign="top" class="txtfundus">RE</td>
+                  <td width="40%" align="center" valign="top" class="txtfundus" >LE</td>
+                </tr>
+                <tr>
+                  <td >&nbsp;</td>
+                  <td align="left" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="2">
+                    <tr>
+                      <td width="12%" align="center" valign="top" class="txtallvalues">unaided</td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>6/6</strong></td>
+                      <td width="12%" align="center" valign="top" class="txtallvalues">PH</td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>6/6</strong></td>
+                    </tr>
+                  </table></td>
+                  <td align="left" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="2">
+                    <tr>
+                      <td width="12%" align="center" valign="top" class="txtallvalues">unaided</td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>6/6</strong></td>
+                      <td width="12%" align="center" valign="top" class="txtallvalues">PH</td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>6/6</strong></td>
+                    </tr>
+                  </table></td>
+                </tr>
+                <tr>
+                  <td class="txtfundus" ><strong>Old Glasses</strong> </td>
+                  <td align="left" valign="top" >&nbsp;</td>
+                  <td align="left" valign="top">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td>&nbsp;</td>
+                  <td align="left" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="5">
+                    <tr>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+1.00</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+1.00</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>180</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+2.00</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" align="center" valign="top" class="tdbrd">6/6</td>
+                      <td colspan="2" align="center" valign="top" class="tdbrd">N6</td>
+                    </tr>
+                  </table></td>
+                  <td align="left" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="5">
+                    <tr>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+1.00</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+1.00</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>180</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+2.00</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" align="center" valign="top" class="tdbrd">6/6</td>
+                      <td colspan="2" align="center" valign="top" class="tdbrd">N6</td>
+                    </tr>
+                  </table></td>
+                </tr>
+                <tr>
+                  <td width="20%" class="txtfundus"><strong>Ref. &amp; Glasses</strong> </td>
+                  <td width="40%" align="left" valign="top">&nbsp;</td>
+                  <td align="left" valign="top">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td>&nbsp;</td>
+                  <td align="left" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="5">
+                    <tr>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+1.00</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+1.00</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>180</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+2.00</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" align="center" valign="top" class="tdbrd">6/6</td>
+                      <td colspan="2" align="center" valign="top" class="tdbrd">N6</td>
+                    </tr>
+                  </table></td>
+                  <td align="left" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="5">
+                    <tr>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+1.00</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+1.00</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>180</strong></td>
+                      <td width="12%" align="center" valign="top" class="tdbrd"><strong>+2.00</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" align="center" valign="top" class="tdbrd">6/6</td>
+                      <td colspan="2" align="center" valign="top" class="tdbrd">N6</td>
+                    </tr>
+                  </table></td>
+                </tr>
+              </table></td>
+            </tr>
+            <tr>
+              <td align="left" valign="top" class="txtfundus"><strong>Ocular Examination </strong></td>
+            </tr>
+            <tr>
+              <td align="left" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="3" class="tblborder">
+                  <tr>
+                    <td width="14%" class="tdbrd">&nbsp;</td>
+                    <td width="40%" align="left" valign="top" class="tdbrd"><div align="center"><strong>RE</strong></div></td>
+                    <td width="46%" align="left" valign="top" class="tdbrd"><div align="center"><strong>LE</strong></div></td>
+                  </tr>
+                  <tr>
+        <td width="14%" align="left" valign="middle" class="tdbrd">Oc. Movement </td>
+        <td width="40%" align="left" valign="top" class="txtallvalues"></td>
+        <td width="46%" align="left" valign="top" class="txtallvalues"></td>
+      </tr>
+      <tr>
+        <td height="21" align="left" valign="top" class="tdbrd">Lids</td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+      </tr>
+      <tr>
+        <td align="left" valign="middle" class="tdbrd">Conjuntiva</td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+        <td align="left" valign="top" class="txtallvalues"> </td>
+      </tr>
+      <tr>
+        <td width="14%" height="50" align="left" valign="top" class="tdbrd">Cornea</td>
+        <td align="left" valign="top" class="txtallvalues"><table width="95%" border="0" align="center" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="18%" align="left" valign="top"><img src="http://127.0.0.1:8000/roundimg.png" /> </td>
+              <td width="82%" align="left" valign="top" class="txtfundus">&nbsp;</td>
+            </tr>
+          </table></td>
+        <td align="left" valign="top" class="txtallvalues"><table width="95%" border="0" align="center" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="18%" align="left" valign="top"><img src="http://127.0.0.1:8000/roundimg.png" /> </td>
+              <td width="82%" align="left" valign="top" class="txtfundus">&nbsp;</td>
+            </tr>
+          </table>          </td>
+      </tr>
+
+      
+      <tr>
+        <td class="tdbrd">Ant Chamber </td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+      </tr>
+      <tr>
+        <td class="tdbrd">Iris</td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+      </tr>
+      <tr>
+        <td class="tdbrd">Pupil</td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+      </tr>
+      <tr>
+        <td class="tdbrd">IOP</td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+      </tr>
+      <tr>
+        <td height="50" align="left" valign="middle" class="tdbrd" >Lens</td>
+        <td align="left" valign="top" class="txtallvalues"><table width="95%" border="0" align="center" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="18%" align="left" valign="top"><img src="http://127.0.0.1:8000/roundimg.png" /> &nbsp;</td>
+              <td width="11%" align="left" valign="top" style="padding-left:5px;"><img src="http://127.0.0.1:8000/eclipseimg.png" /></td>
+              <td width="71%" align="left" valign="top" class="txtfundus">&nbsp;</td>
+            </tr>
+          </table>          </td>
+        <td align="left" valign="top" class="txtallvalues"><table width="95%" border="0" align="center" cellpadding="0" cellspacing="0">
+            <tr>
+              <td width="18%" align="left" valign="top"><img src="http://127.0.0.1:8000/roundimg.png" /> </td>
+              <td width="10%" align="left" valign="top"><img src="http://127.0.0.1:8000/eclipseimg.png" /></td>
+              <td width="72%" align="left" valign="top" class="txtfundus">&nbsp;</td>
+            </tr>
+          </table></td>
+      </tr>
+
+      
+      <tr>
+        <td class="tdbrd">NLP</td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+        <td align="left" valign="top" class="txtallvalues"></td>
+      </tr>
+        </table></td>
+      </tr>
+              
+            <tr>
+              <td align="left" valign="top">&nbsp;</td>
+            </tr>
+        </table></td>
+        <td width="31" align="left" valign="top">&nbsp;</td>
+        <td width="510" align="left" valign="top"><table width="100%" border="0" align="center" cellpadding="3" cellspacing="0">
+          <tr>
+            <td class="txtfundus"><strong>Fundus Drawing </strong></td>
+          </tr>
+          <tr>
+            <td><table width="100%" border="0" cellspacing="0" cellpadding="10" class="tblborder">
+              <tr>
+                <td width="21%" height="218" ><table width="100%" border="0" cellspacing="0" cellpadding="12">
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus">Media</td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus">Optic Disc </td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus">Macula</td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus">B.V</td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus">Periphery</td>
+                    </tr>
+                </table></td>
+                <td align="left" valign="top" class="tdbrd1"><table width="100%" border="0" cellspacing="0" cellpadding="12">
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;">dsds</td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;">ds</td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;">ds</td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;">ds</td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;"></td>
+                    </tr>
+                </table></td>
+                <td align="left" valign="top" class="tdbrd1"><table width="100%" border="0" cellspacing="0" cellpadding="2">
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;"></td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;"></td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;"></td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;"></td>
+                    </tr>
+                    <tr>
+                      <td align="left" valign="top" class="txtfundus" style="font-family:Poppins Light;"></td>
+                    </tr>
+                </table></td>
+              </tr>
+            </table>
+              </td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><table width="100%" border="0" cellspacing="0" cellpadding="7" class="tblborder">
+              <tr>
+                <td width="21%" height="68" align="left" valign="middle" class="tdbrd">Investigation </td>
+                <td align="left" valign="top" class="txtallvalues">&nbsp;</td>
+              </tr>
+              <tr>
+                <td height="68" align="left" valign="top" class="tdbrd">Diagnosis</td>
+                <td align="left" valign="top" class="txtallvalues">&nbsp;</td>
+              </tr>
+              <tr>
+                <td height="68" align="left" valign="middle" class="tdbrd">Advice </td>
+                <td align="left" valign="top" class="txtallvalues">&nbsp;</td>
+              </tr>
+              <tr>
+                <td width="21%" height="68" align="left" valign="top" class="tdbrd">Treatment</td>
+                <td align="left" valign="top" class="tdbrd"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                  Rx,
+                </table></td>
+              </tr>
+              <tr>
+                <td width="21%" height="68" align="left" valign="top" class="tdbrd">Cost Quote</td>
+                <td align="left" valign="top" class="tdbrd"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                </table></td>
+              </tr>
+            </table></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+        </table></td>
+      </tr>
+    </table></td>
+    <td width="130" align="center" valign="top"><table width="100%" border="0" cellspacing="2" cellpadding="2" class="tdbrd">
+      <tr>
+        <td width="10%" align="center" valign="top"><strong>vst </strong></td>
+        <td width="64%" align="center" valign="top"><strong>visit date </strong></td>
+      </tr>
+      <tr  
+        style="cursor: pointer;background-color: cadetblue;"   
+        id="VisitCol4"
+        onclick="getVisitSummaryDetails(1,4,'2022-09-13')">
+        <td align="center" valign="top" class="tdbrd">4</td>
+        <td align="center" valign="top" class="tdbrd">13/09/2022</td>
+      </tr>
+      <tr  style="cursor: pointer;"  
+        id="VisitCol3"
+        onclick="getVisitSummaryDetails(1,3,'2022-09-12')">
+        <td align="center" valign="top" class="tdbrd">3</td>
+        <td align="center" valign="top" class="tdbrd">12/09/2022</td>
+      </tr>
+      <tr  style="cursor: pointer;"  
+        id="VisitCol2"
+        onclick="getVisitSummaryDetails(1,2,'2022-09-10')">
+        <td align="center" valign="top" class="tdbrd">2</td>
+        <td align="center" valign="top" class="tdbrd">10/09/2022</td>
+      </tr>
+      <tr  style="cursor: pointer;"  
+        id="VisitCol1"
+        onclick="getVisitSummaryDetails(1,1,'2022-09-08')">
+        <td align="center" valign="top" class="tdbrd">1</td>
+        <td align="center" valign="top" class="tdbrd">08/09/2022</td>
+      </tr>
+      <input name="hidden" type="hidden" id="PrevVal" value="4" />
+    </table></td>
+  </tr>
+</table><br>
+</body>
+</html>
+<script src="http://127.0.0.1:8000/assets/js/jquery-3.6.0.min.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/pace.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/popper/popper.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/bootstrap.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/sidenav.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/layout-helpers.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/material-ripple.js"></script><!-- Libs -->
+<script src="http://127.0.0.1:8000/assets/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/eve/eve.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/flot/flot.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/flot/curvedLines.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/chart-am4/core.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/chart-am4/charts.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/chart-am4/animated.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/raphael/raphael.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/morris/morris.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/growl/growl.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/toastr/toastr.js"></script><!-- Demo -->
+<script src="http://127.0.0.1:8000/assets/js/demo.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/analytics.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/pages/dashboards_ecommerce.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/pages/ui_notifications.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/datatables/datatables.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/pages/tables_datatables.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/validate/validate.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/select2/select2.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/pages/forms_validation.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/bootstrap-select/bootstrap-select.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/bootstrap-multiselect/bootstrap-multiselect.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/pages/forms_selects.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/bootstrap-sweetalert/bootstrap-sweetalert.js"></script>
+<script src="http://127.0.0.1:8000/assets/libs/typeahead-js/typeahead.js"></script>
+<script src="http://127.0.0.1:8000/assets/js/pages/forms_typeahead.js"></script>
+
+<script type="text/javascript" charset="utf-8" src="http://127.0.0.1:8000/assets/js/combobox.js"></script>
+<script type="text/javascript" charset="utf-8">
+var no = new ComboBox('cb_identifier');
+</script>
+<script>
+        function openSaleBill(){
+            setTimeout(function() {
+        window.open(
+            '/saleBill', 'salebill',
+            'toolbar=1, scrollbars=1, location=1,statusbar=0, menubar=1, resizable=1, width=1500, height=1000'
+        );
+    }, 1);   
+        }
+     
+        </script><script>
+function getVisitSummaryDetails(mrdno,visitno,visitdate){
+  var PrevVal = $('#PrevVal').val();
+    $('#VisitCol' + PrevVal).css("background-color", "white");
+  //alert(mrdno);alert(visitno);alert(visitdate);
+  $.ajax({
+            url: "http://127.0.0.1:8000/getVisitSummaryDetails",
+            method: "POST",
+            data: {
+                _token: 'Oh2V9bWYJgeXh0hBuJ2OG3tmw6qv1PTQAY45b3jW',
+                mrdno:mrdno,
+                visitno:visitno,
+                visitdate:visitdate
+            },
+            beforeSend:function(){
+     $('#please_wait').show();
+    },
+            success: function(data) {
+              //console.log(data);
+              $('#PrevVal').val(visitno);
+              $('#VisitCol' + visitno).css("background-color", "cadetblue");
+              $('#showvisitrec').html(data);
+              $('#please_wait').hide();
+            }
+        });
+        }
+  </script>

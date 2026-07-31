@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PAC Checkup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body.pac-print-doc,
+body.pac-print-doc .pac-form-fill,
+body.pac-print-doc .pac-form-main,
+body.pac-print-doc .pac-box,
+body.pac-print-doc .pac-vitals-row,
+body.pac-print-doc .pac-postop-signrow,
+body.pac-print-doc .ot-print-letterhead {
+	font-family: Poppins, sans-serif;
+}
+body.pac-print-doc {
+	font-family: Poppins, sans-serif;
+	font-weight: 300;
+	font-size: 13px;
+	line-height: 2;
+	margin-left: 36px;
+	margin-top: 5px;
+	margin-right: 36px;
+	margin-bottom: 2px;
+	color: #636363;
+	font-weight: normal;
+}
+body.pac-print-doc h2,
+body.pac-print-doc h3 {
+	font-family: Poppins, sans-serif;
+	color: #000000;
+	font-weight: 700;
+}
+body.pac-print-doc b,
+body.pac-print-doc strong {
+	font-family: Poppins, sans-serif;
+	font-weight: 600;
+	color: #000000;
+}
+body.pac-print-doc .pac-vital-label,
+body.pac-print-doc .pac-postop-remark-lbl,
+body.pac-print-doc .ot-print-letterhead .tdbrd {
+	color: #000000;
+	font-weight: 600;
+}
+h2, h3 { text-align: center; }
+/* Form body: main content then medication block */
+.pac-form-fill { display: block; width: 100%; box-sizing: border-box; }
+.pac-form-main, .pac-bottom-block { display: block; width: 100%; box-sizing: border-box; }
+.pac-form-main {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+}
+/* Letterhead: room around “PAC (PreAnesthetic Checkup)”, patient, first form box (injected) */
+body.pac-print-doc .ot-doc-form-title {
+	margin: 22px 0 16px 0;
+	padding: 10px 0 4px 0;
+	font-size: 1.1em;
+	line-height: 2;
+}
+body.pac-print-doc .ot-patient-strip {
+	margin: 12px 0 0 0;
+}
+body.pac-print-doc .ot-patient-frame {
+	margin: 0;
+}
+body.pac-print-doc .ot-letterhead-bottom-rule {
+	margin: 0 0 14px 0;
+}
+body.pac-print-doc .pac-form-fill {
+	margin-top: 0;
+}
+.pac-form-main > h3,
+.pac-section-monitor > h3 {
+	margin: 0.25em 0 0.12em 0;
+	padding: 2px 0 3px 0;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 2;
+	box-sizing: border-box;
+	color: #000000;
+	text-align: center;
+}
+.pac-form-main .pac-box { margin-bottom: 0; }
+/* Three monitoring sections — separate stacked boxes, equal fixed height */
+.pac-section-monitor {
+	display: block;
+	width: 100%;
+	margin: 0 0 8px 0;
+	box-sizing: border-box;
+}
+.pac-section-monitor > h3 {
+	margin: 0.2em 0 0.1em 0;
+}
+.pac-box.pac-box-monitor,
+.pac-section-monitor > .pac-box.pac-box-postop {
+	display: block;
+	width: 100%;
+	min-height: 200px;
+	height: 200px;
+	box-sizing: border-box;
+	overflow: visible;
+}
+.pac-section-postop {
+	margin-bottom: 0;
+}
+.pac-postop-signrow-outside {
+	margin: 10px 0 0 0;
+	flex: 0 0 auto;
+}
+.pac-postop-signrow.pac-postop-signrow-outside {
+	margin-top: 10px;
+}
+/* Black-bordered form blocks (reference layout) */
+.pac-box {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	border: 1px solid #ada9a9;
+	margin: 0 0 12px 0;
+	padding: 14px 16px 16px 16px;
+	background: #fff;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+.pac-box p {
+	margin: 0.58em 0 0.62em 0;
+	line-height: 2;
+	font-size: 0.95em;
+}
+.pac-box p:first-child { margin-top: 0; }
+.pac-medical-history-detail {
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	display: inline;
+}
+.pac-allergy-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.35em 0.45em;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0.58em 0 0.62em 0;
+	font-size: 0.95em;
+	line-height: 2;
+}
+.pac-allergy-ruled {
+	flex: 1 1 auto;
+	min-width: 22ch;
+	min-height: 1.05em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px solid #000;
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+/* Vitals: full-width row, label + ruled blank (blank min ~2× former _______) */
+.pac-vitals-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 0.45em 0.35em;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0.58em 0 0.5em 0;
+	font-size: 0.95em;
+	line-height: 2;
+}
+.pac-vital-field {
+	display: flex;
+	flex-direction: row;
+	align-items: baseline;
+	gap: 0.25em;
+	flex: 1 1 0;
+	min-width: 0;
+}
+.pac-vital-label {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	font-family: Poppins, sans-serif;
+	font-weight: 600;
+}
+.pac-vital-line {
+	flex: 1 1 auto;
+	min-width: 14ch;
+	min-height: 1.05em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px solid #000;
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+/* Single line: Pulse ____ BP ____ RR … ruled blanks after each label (screen + print) */
+.pac-vitals-row.pac-vitals-row--inline-fill {
+	flex-wrap: nowrap;
+	align-items: flex-end;
+	justify-content: flex-start;
+	gap: 0;
+	width: 100%;
+	box-sizing: border-box;
+}
+.pac-vitals-row.pac-vitals-row--inline-fill .pac-vital-field {
+	flex: 1 1 0;
+	min-width: 0;
+	align-items: baseline;
+}
+.pac-vitals-row.pac-vitals-row--inline-fill .pac-vital-line {
+	flex: 1 1 auto;
+	min-width: 2.5ch;
+	min-height: 1.05em;
+	border: 0;
+	border-bottom: 1px solid #000;
+	padding-bottom: 0;
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+/* Extra space before Medicine given / Post-op Remark after vitals row */
+.pac-box p.pac-postop-remark.pac-intra-medicine-given {
+	margin-top: 1.15em !important;
+	margin-bottom: 1.35em !important;
+	line-height: 2.75;
+}
+.pac-box p.pac-postop-remark.pac-intra-medicine-given .pac-postop-remark-full {
+	min-height: 2em;
+}
+.pac-box.pac-box-postop p.pac-postop-remark.pac-postop-remark-gap {
+	margin-top: 0.35em !important;
+	margin-bottom: 1.35em !important;
+	line-height: 2.75;
+}
+.pac-box.pac-box-postop p.pac-postop-remark.pac-postop-remark-gap .pac-postop-remark-full {
+	min-height: 2em;
+}
+.pac-op-line {
+	margin: 0 !important;
+	font-size: 0.95em;
+}
+.pac-ot-inv-inline,
+.pac-anesthesia-ot {
+	margin: 0.52em 0 0.58em 0;
+	font-size: 0.92em;
+	line-height: 2;
+	font-family: inherit;
+	color: inherit;
+}
+.pac-anesthesia-ot {
+	margin-top: 0.25em;
+}
+/* Operation planned + diagnosis — faint bordered frame */
+.pac-box.pac-box-operation {
+	border: 1px solid #ada9a9;
+	padding: 14px 16px 16px 16px;
+	background: #fff;
+}
+.pac-box.pac-box-operation .pac-op-diagnosis-line {
+	margin-top: 0.35em;
+}
+.pac-box.pac-box-postop {
+	display: block;
+	padding: 14px 16px 16px 16px;
+	box-sizing: border-box;
+}
+.pac-box.pac-box-postop .pac-postop-fit {
+	margin: 0.75em 0 0 0 !important;
+	line-height: 2.75;
+}
+.pac-box.pac-box-postop .pac-vitals-row {
+	margin-top: 0;
+	margin-bottom: 0.35em;
+}
+.pac-box.pac-box-postop .pac-postop-remark {
+	margin: 0.35em 0 !important;
+}
+.pac-postop-signrow {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 1em;
+	margin: 1.35em 0 0 0;
+	width: 100%;
+	box-sizing: border-box;
+}
+.pac-postop-sign-left {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	align-items: flex-end;
+	padding-right: 0.75em;
+	box-sizing: border-box;
+}
+.pac-postop-sign-name-line {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-end;
+	gap: 0.45em;
+	width: 100%;
+	box-sizing: border-box;
+}
+.pac-postop-sign-left-lbl {
+	flex: 0 0 auto;
+	color: #000000;
+	font-family: Poppins, sans-serif;
+	font-weight: 600;
+	font-size: 0.95em;
+	line-height: 2;
+	margin: 0;
+	white-space: nowrap;
+}
+.pac-postop-sign-name-pad {
+	display: block;
+	flex: 1 1 auto;
+	min-width: 22mm;
+	min-height: 1.35em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px solid #000;
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+.pac-postop-sign-right {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	text-align: right;
+	min-width: 42mm;
+}
+.pac-postop-sign-signline {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-end;
+	justify-content: flex-end;
+	gap: 0.45em;
+	width: 100%;
+	box-sizing: border-box;
+}
+.pac-postop-sign-right-lbl {
+	flex: 0 0 auto;
+	color: #000000;
+	font-family: Poppins, sans-serif;
+	font-weight: 600;
+	font-size: 0.95em;
+	line-height: 2;
+	white-space: nowrap;
+}
+.pac-postop-sign-pad {
+	display: block;
+	flex: 0 0 auto;
+	min-width: 30mm;
+	width: 34mm;
+	max-width: 38mm;
+	min-height: 1.35em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px solid #000;
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+.pac-postop-sign-inline-date {
+	color: #636363;
+	font-family: Poppins, sans-serif;
+	font-weight: 300;
+	font-size: 0.95em;
+	line-height: 2;
+	margin: 0;
+	text-align: right;
+}
+/* Tight under “Operation Planed” — medication columns sit closer */
+.pac-bottom-block { margin-top: 6px; }
+.pac-bottom-block,
+.pac-bottom-block .pac-med-cols,
+.pac-bottom-block .pac-box { page-break-inside: avoid; }
+.pac-med-cols {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 18px;
+	width: 100%;
+	align-items: stretch;
+	margin: 0 0 4px 0;
+	box-sizing: border-box;
+}
+/* Equal-height columns; pin sign rows to bottom */
+.pac-med-cols > .pac-box {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 46%;
+	min-width: 220px;
+	min-height: 0;
+	box-sizing: border-box;
+}
+.pac-med-cols > .pac-box > .pac-med-signrow:last-child {
+	margin-top: auto;
+}
+.pac-med-cols .pac-box.pac-med-left {
+	margin-bottom: 0;
+}
+.pac-post-surgery-heading {
+	margin: 0.55em 0 0.35em 0;
+	font-size: 1em;
+	line-height: 2;
+}
+.pac-med-right {
+	flex: 1 1 46%;
+	min-width: 220px;
+	font-size: 0.95em;
+	line-height: 2;
+	padding: 0 0 0 2px;
+	box-sizing: border-box;
+}
+/* Match left column box when also .pac-box (overrides .pac-med-right padding) */
+.pac-box.pac-med-right {
+	padding: 14px 16px 16px 16px;
+}
+.pac-med-right p { margin: 0.38em 0; }
+.pac-med-right p:first-of-type { margin-top: 0; }
+/* Two bottom boxes: comfortable type (print tightens if needed) */
+.pac-bottom-block .pac-box,
+.pac-bottom-block .pac-box p,
+.pac-bottom-block .pac-med-signrow,
+.pac-bottom-block .pac-med-datelike {
+	font-size: calc(1em - 1px);
+	line-height: 2;
+}
+.pac-bottom-block .pac-box p { margin: 0.3em 0; }
+.pac-bottom-block .pac-box {
+	padding: 10px 12px 20px 12px;
+}
+.pac-bottom-block .pac-med-ruled { min-height: 0.85em; }
+/* Stacked (default) or one row: Dr+Dr / Nurse+Name side by side to save height */
+.pac-med-signrow {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.4em;
+	margin: 0.5em 0 0 0;
+	width: 100%;
+	box-sizing: border-box;
+	font-size: 0.95em;
+}
+.pac-med-signrow-inline {
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-items: flex-end;
+	gap: 0.4em 0.65em;
+}
+.pac-med-signrow-inline .pac-med-datelike {
+	flex: 1 1 0;
+	min-width: 0;
+}
+.pac-bottom-block .pac-med-signrow-inline {
+	margin: 0.3em 0 0 0;
+	gap: 0.35em 0.5em;
+}
+.pac-med-datelike {
+	display: flex;
+	flex-direction: row;
+	align-items: baseline;
+	width: 100%;
+	gap: 0.45em 0.6em;
+	box-sizing: border-box;
+	margin: 0;
+	line-height: 2;
+	font-size: 0.95em;
+}
+.pac-med-datelike b {
+	flex: 0 0 auto;
+	font-weight: normal;
+	white-space: nowrap;
+}
+.pac-med-ruled {
+	display: block;
+	flex: 1 1 auto;
+	min-width: 1.5em;
+	min-height: 0.9em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px solid #000;
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+p.pac-remark-line { margin: 0.2em 0; font-size: 0.95em; }
+/* Remark: label + one full-width rule on the same row (no second line) */
+.pac-box p.pac-postop-remark {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-end;
+	flex-wrap: nowrap;
+	gap: 0.5em;
+	width: 100%;
+	box-sizing: border-box;
+	margin: 0.6em 0 0.9em 0;
+	padding: 0;
+	word-wrap: break-word;
+	line-height: 2;
+}
+.pac-postop-remark-lbl {
+	flex: 0 0 auto;
+}
+.pac-postop-remark-full {
+	flex: 1 1 auto;
+	min-width: 4ch;
+	min-height: 1.35em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px solid #000;
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+.pac-box p.pac-postop-fit {
+	margin: 0.35em 0 0.58em 0;
+	font-size: 0.95em;
+	line-height: 2;
+}
+.line { border-bottom: 1px solid #000; display: inline-block; width: 200px; }
+@media print {
+	/* Safe left/right inset so borders and letterhead are not clipped by the printer */
+	@page {
+		size: A4;
+		margin: 8mm 14mm;
+	}
+	body.pac-print-doc,
+	body.pac-print-doc p,
+	body.pac-print-doc div,
+	body.pac-print-doc span,
+	body.pac-print-doc .pac-box {
+		font-family: Poppins, sans-serif !important;
+		color: #636363 !important;
+		font-weight: 300 !important;
+	}
+	body.pac-print-doc h2,
+	body.pac-print-doc h3,
+	body.pac-print-doc .pac-form-main > h3,
+	body.pac-print-doc .pac-section-monitor > h3 {
+		font-family: Poppins, sans-serif !important;
+		color: #000000 !important;
+		font-weight: 700 !important;
+	}
+	body.pac-print-doc b,
+	body.pac-print-doc strong {
+		font-family: Poppins, sans-serif !important;
+		font-weight: 600 !important;
+		color: #000000 !important;
+	}
+	body.pac-print-doc .pac-vital-label,
+	body.pac-print-doc .pac-postop-remark-lbl,
+	body.pac-print-doc .pac-postop-sign-left-lbl,
+	body.pac-print-doc .pac-postop-sign-right-lbl,
+	body.pac-print-doc .ot-print-letterhead .tdbrd {
+		font-family: Poppins, sans-serif !important;
+		color: #000000 !important;
+		font-weight: 600 !important;
+	}
+	html, body {
+		height: 100% !important;
+		min-height: 100% !important;
+	}
+	body.pac-print-doc .ot-print-letterhead {
+		margin: 0 0 6px 0 !important;
+	}
+	body.pac-print-doc {
+		display: block !important;
+		min-height: auto !important;
+		box-sizing: border-box !important;
+		margin: 0 !important;
+		padding: 0 2mm !important;
+		font-size: 12.5px !important;
+		line-height: 2 !important;
+		color: #636363 !important;
+		font-family: Poppins, sans-serif !important;
+		font-weight: 300 !important;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+	body.pac-print-doc .noPrint {
+		display: none !important;
+	}
+	body.pac-print-doc .pac-form-fill {
+		width: 100% !important;
+		display: block !important;
+		flex: none !important;
+		padding-bottom: 0 !important;
+		box-sizing: border-box !important;
+		page-break-inside: avoid !important;
+		break-inside: avoid !important;
+	}
+	body.pac-print-doc .pac-form-main {
+		display: block !important;
+		flex: none !important;
+		width: 100% !important;
+	}
+	body.pac-print-doc .ot-patient-strip { margin: 6px 0 0 0 !important; }
+	body.pac-print-doc .ot-letterhead-bottom-rule {
+		margin: 0 0 6px 0 !important;
+	}
+	body.pac-print-doc .pac-bottom-block {
+		margin-top: 6px !important;
+		padding-bottom: 0 !important;
+		width: 100% !important;
+		border-top: 0 !important;
+		page-break-inside: avoid !important;
+	}
+	body.pac-print-doc p {
+		margin: 0.38em 0 0.42em 0 !important;
+		font-size: 12.5px !important;
+		line-height: 2 !important;
+	}
+	body.pac-print-doc .pac-form-main .pac-box p {
+		margin: 0.52em 0 0.58em 0 !important;
+		line-height: 2 !important;
+	}
+	body.pac-print-doc .pac-form-main .pac-box p:first-child {
+		margin-top: 0 !important;
+	}
+	body.pac-print-doc .pac-form-main > h3,
+	body.pac-print-doc .pac-section-monitor > h3 {
+		margin: 0.22em 0 0.1em 0 !important;
+		padding: 2px 0 !important;
+		font-size: 14px !important;
+		font-weight: 700 !important;
+		line-height: 2 !important;
+		letter-spacing: 0.01em !important;
+		color: #000000 !important;
+		text-align: center !important;
+	}
+	body.pac-print-doc .pac-box {
+		border: 1px solid #ada9a9 !important;
+		padding: 10px 12px 12px 12px !important;
+		margin: 0 !important;
+		flex: 0 0 auto !important;
+		page-break-inside: avoid !important;
+		break-inside: avoid !important;
+	}
+	body.pac-print-doc .pac-box.pac-box-operation {
+		margin: 0 !important;
+		border: 1px solid #ada9a9 !important;
+		padding: 10px 12px 12px 12px !important;
+		background: #fff !important;
+	}
+	body.pac-print-doc .pac-box.pac-box-operation .pac-op-diagnosis-line {
+		margin-top: 0.35em !important;
+	}
+	body.pac-print-doc .pac-vitals-row {
+		font-size: 12.5px !important;
+		line-height: 2 !important;
+		margin: 0.48em 0 0.42em 0 !important;
+		width: 100% !important;
+		justify-content: space-between !important;
+		gap: 0.35em 0.3em !important;
+	}
+	body.pac-print-doc .pac-form-main .pac-box .pac-vitals-row {
+		margin-top: 0.48em !important;
+		margin-bottom: 0.4em !important;
+	}
+	body.pac-print-doc .pac-vital-field {
+		flex: 1 1 0 !important;
+		min-width: 0 !important;
+	}
+	body.pac-print-doc .pac-vital-line {
+		min-width: 14ch !important;
+		border-bottom: 1px solid #000 !important;
+	}
+	body.pac-print-doc .pac-vitals-row.pac-vitals-row--inline-fill {
+		flex-wrap: nowrap !important;
+		width: 100% !important;
+		justify-content: flex-start !important;
+		align-items: flex-end !important;
+	}
+	body.pac-print-doc .pac-vitals-row.pac-vitals-row--inline-fill .pac-vital-field {
+		flex: 1 1 0 !important;
+		min-width: 0 !important;
+	}
+	body.pac-print-doc .pac-vitals-row.pac-vitals-row--inline-fill .pac-vital-line {
+		min-width: 2.5ch !important;
+		border-bottom: 1px solid #000 !important;
+		min-height: 1.05em !important;
+	}
+	body.pac-print-doc .pac-box p.pac-postop-remark.pac-intra-medicine-given {
+		margin: 0.58em 0 1.15em 0 !important;
+		line-height: 2.75 !important;
+	}
+	body.pac-print-doc .pac-box.pac-box-postop p.pac-postop-remark.pac-postop-remark-gap {
+		margin: 0.35em 0 1.15em 0 !important;
+		line-height: 2.75 !important;
+	}
+	body.pac-print-doc .pac-allergy-row {
+		font-size: 12.5px !important;
+		line-height: 2 !important;
+		margin: 0.52em 0 0.58em 0 !important;
+	}
+	body.pac-print-doc .pac-allergy-ruled {
+		min-width: 22ch !important;
+		border-bottom: 1px solid #000 !important;
+	}
+	body.pac-print-doc .pac-ot-inv-inline,
+	body.pac-print-doc .pac-anesthesia-ot {
+		margin: 0.52em 0 0.58em 0 !important;
+		line-height: 2 !important;
+		font-size: 12.5px !important;
+	}
+	body.pac-print-doc .pac-op-line {
+		font-size: 12.5px !important;
+		margin: 0 0 4px 0 !important;
+	}
+	body.pac-print-doc .ot-patient-strip .ot-patient-tbl td {
+		padding: 4px 6px !important;
+		font-size: 11.5px !important;
+		line-height: 2 !important;
+	}
+	body.pac-print-doc .ot-header-grid td,
+	body.pac-print-doc .ot-header-grid th { padding: 2px 4px !important; }
+	body.pac-print-doc .ot-header-grid table.ot-dr-block td {
+		padding: 2px 4px !important;
+		font-size: 0.92em !important;
+		line-height: 2 !important;
+	}
+	body.pac-print-doc .ot-logo-cell { padding: 5px 8px !important; }
+	body.pac-print-doc .ot-nabh-cell { padding: 5px 8px !important; }
+	body.pac-print-doc .ot-print-letterhead .ot-header-grid td.ot-logo-cell img {
+		max-height: 52px !important;
+		width: auto !important;
+		max-width: 100%;
+	}
+	body.pac-print-doc .ot-print-letterhead .ot-header-grid .ot-nabh-img {
+		max-height: 46px !important;
+		width: auto !important;
+		max-width: 100%;
+	}
+	body.pac-print-doc .ot-patient-frame {
+		margin: 0 !important;
+		border: 1px solid #ada9a9 !important;
+	}
+	body.pac-print-doc .ot-print-letterhead .ot-header-grid .ot-nabh-stack .ot-nabh-img {
+		margin-bottom: 3px !important;
+	}
+	body.pac-print-doc .pac-box.pac-box-postop .pac-postop-fit {
+		margin: 0.65em 0 0 0 !important;
+		line-height: 2.75 !important;
+	}
+	body.pac-print-doc .pac-postop-signrow {
+		display: flex !important;
+		flex-direction: row !important;
+		justify-content: space-between !important;
+		align-items: flex-start !important;
+		font-size: 12.5px !important;
+		line-height: 2 !important;
+		width: 100% !important;
+	}
+	body.pac-print-doc .pac-postop-signrow:not(.pac-postop-signrow-outside) {
+		margin: 1.25em 0 0 !important;
+	}
+	body.pac-print-doc .pac-postop-sign-left {
+		flex: 1 1 auto !important;
+		min-width: 0 !important;
+		padding-right: 0.75em !important;
+	}
+	body.pac-print-doc .pac-postop-sign-name-pad {
+		flex: 1 1 auto !important;
+		min-width: 22mm !important;
+		min-height: 1.15em !important;
+		border-bottom: 1px solid #000 !important;
+	}
+	body.pac-print-doc .pac-postop-sign-right {
+		align-items: flex-end !important;
+		text-align: right !important;
+		min-width: 42mm !important;
+	}
+	body.pac-print-doc .pac-postop-sign-pad {
+		min-width: 30mm !important;
+		width: 34mm !important;
+		max-width: 38mm !important;
+		min-height: 1.15em !important;
+		border-bottom: 1px solid #000 !important;
+	}
+	body.pac-print-doc .pac-postop-sign-inline-date {
+		font-family: Poppins, sans-serif !important;
+		font-weight: 300 !important;
+		text-align: right !important;
+	}
+	body.pac-print-doc p.pac-remark-line {
+		margin: 0.52em 0 0.58em 0 !important;
+		font-size: 12.5px !important;
+		line-height: 2 !important;
+	}
+	body.pac-print-doc .pac-box p.pac-postop-remark {
+		display: flex !important;
+		flex-direction: row !important;
+		align-items: flex-end !important;
+		flex-wrap: nowrap !important;
+		gap: 0.4em !important;
+		width: 100% !important;
+		margin: 0.52em 0 0.58em 0 !important;
+		line-height: 2 !important;
+	}
+	body.pac-print-doc .pac-postop-remark-full {
+		min-height: 1.75em !important;
+		border-bottom: 1px solid #000 !important;
+	}
+	body.pac-print-doc .pac-section-monitor {
+		display: block !important;
+		width: 100% !important;
+		margin: 0 0 6px 0 !important;
+		flex: none !important;
+		min-height: 0 !important;
+		page-break-inside: avoid !important;
+		break-inside: avoid !important;
+	}
+	body.pac-print-doc .pac-box.pac-box-monitor,
+	body.pac-print-doc .pac-section-monitor > .pac-box.pac-box-postop {
+		display: block !important;
+		width: 100% !important;
+		min-height: 178px !important;
+		height: 178px !important;
+		overflow: visible !important;
+		flex: none !important;
+	}
+	body.pac-print-doc .pac-postop-signrow-outside,
+	body.pac-print-doc .pac-postop-signrow.pac-postop-signrow-outside {
+		margin: 10px 0 0 0 !important;
+		flex: none !important;
+		page-break-inside: avoid !important;
+	}
+	body.pac-print-doc .pac-box.pac-box-postop {
+		border: 1px solid #ada9a9 !important;
+		padding: 10px 12px 12px 12px !important;
+		background: #fff !important;
+	}
+	body.pac-print-doc .pac-box.pac-box-postop .pac-vitals-row {
+		margin: 0 0 0.35em 0 !important;
+	}
+	body.pac-print-doc .pac-box.pac-box-postop p.pac-postop-remark {
+		margin: 0.35em 0 !important;
+	}
+}
+</style>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"><style type="text/css">
+.tblborder {
+  border: 1px solid #ada9a9;
+  border-collapse: collapse;
+}
+.alltextfont {
+	font-family: Poppins;
+	font-size: 11px;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #4C4C4C;
+}
+.tdbrd1 {
+  border: 1px solid #ada9a9;
+  border-collapse: collapse;
+  font-family: Poppins;
+  font-size: 11px;
+  font-style: normal;
+  line-height: normal;
+  font-weight: normal;
+  font-variant: normal;
+  color: #4C4C4C;
+}
+.tdbrd {
+	border: 1px solid #ada9a9;
+	border-collapse: collapse;
+	font-family: "Poppins Medium";
+	font-size: 8pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #424242;
+	word-spacing: normal;
+	letter-spacing: 0.2mm;
+}
+.txtallvalues {
+	border: 1px solid #ada9a9;
+	border-collapse: collapse;
+	font-family: "Poppins Light";
+	font-size: 8pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #424242;
+	word-spacing: normal;
+}
+.txtallheading {
+	font-family: "Poppins SemiBold";
+	font-size: 9pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+}
+.addrfont {
+	font-family: "Poppins Light";
+	font-size: 9pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+}
+.tophdfnt {
+	font-family: "Poppins Medium";
+	font-size: 14pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+	letter-spacing: 0.3mm;
+}
+.txtdrname {
+	font-family: "Poppins Light";
+	font-size: 9pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+}
+.txtdegree {
+	border-collapse: collapse;
+	font-family: "Poppins Light";
+	font-size: 8pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #424242;
+	word-spacing: normal;
+}
+.txtnabhlogo {
+	font-family: "Poppins Medium";
+	font-size: 7pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+	letter-spacing: 0.3mm;
+}
+.txtfundus {
+	border-collapse: collapse;
+	font-family: "Poppins Medium";
+	font-size: 8pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #4C4C4C;
+	word-spacing: normal;
+	letter-spacing: 0.2mm;
+}
+.ocexamfont {
+  font-size: 9pt;
+  font-family: "Poppins semibold", Poppins, sans-serif;
+  color: #404040;
+}
+</style>
+<link rel="stylesheet" href="http://127.0.0.1:8002/assets/fonts/feather.css"><link rel="stylesheet" href="http://127.0.0.1:8002/assets/fonts/ionicons.css"><style>@media print {.noPrint{display:none!important;}}</style></head>
+
+<body class="pac-print-doc"><div class="noPrint" style="text-align:right;margin:10px 20px 20px 0;"><button onclick="window.print()" style="background:#198754;border:0;border-radius:4px;color:#fff;padding:10px 18px;font-weight:bold;cursor:pointer;">Print</button></div><style type="text/css">
+.tblborder {
+  border: 1px solid #ada9a9;
+  border-collapse: collapse;
+}
+.alltextfont {
+	font-family: Poppins;
+	font-size: 11px;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #4C4C4C;
+}
+.tdbrd1 {
+  border: 1px solid #ada9a9;
+  border-collapse: collapse;
+  font-family: Poppins;
+  font-size: 11px;
+  font-style: normal;
+  line-height: normal;
+  font-weight: normal;
+  font-variant: normal;
+  color: #4C4C4C;
+}
+.tdbrd {
+	border: 1px solid #ada9a9;
+	border-collapse: collapse;
+	font-family: "Poppins Medium";
+	font-size: 8pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #424242;
+	word-spacing: normal;
+	letter-spacing: 0.2mm;
+}
+.txtallvalues {
+	border: 1px solid #ada9a9;
+	border-collapse: collapse;
+	font-family: "Poppins Light";
+	font-size: 8pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #424242;
+	word-spacing: normal;
+}
+.txtallheading {
+	font-family: "Poppins SemiBold";
+	font-size: 9pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+}
+.addrfont {
+	font-family: "Poppins Light";
+	font-size: 9pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+}
+.tophdfnt {
+	font-family: "Poppins Medium";
+	font-size: 14pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+	letter-spacing: 0.3mm;
+}
+.txtdrname {
+	font-family: "Poppins Light";
+	font-size: 9pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+}
+.txtdegree {
+	border-collapse: collapse;
+	font-family: "Poppins Light";
+	font-size: 8pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #424242;
+	word-spacing: normal;
+}
+.txtnabhlogo {
+	font-family: "Poppins Medium";
+	font-size: 7pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #000000;
+	letter-spacing: 0.3mm;
+}
+.txtfundus {
+	border-collapse: collapse;
+	font-family: "Poppins Medium";
+	font-size: 8pt;
+	font-style: normal;
+	line-height: normal;
+	font-weight: normal;
+	font-variant: normal;
+	color: #4C4C4C;
+	word-spacing: normal;
+	letter-spacing: 0.2mm;
+}
+.ocexamfont {
+  font-size: 9pt;
+  font-family: "Poppins semibold", Poppins, sans-serif;
+  color: #404040;
+}
+</style>
+<style type="text/css">
+.ot-print-letterhead {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	margin: 0 0 14px 0;
+	padding: 0;
+	border: 0;
+	font-family: Poppins, sans-serif;
+	font-size: 11px;
+	line-height: normal;
+	color: #4C4C4C;
+}
+.ot-doc-form-title {
+	margin: 10px 0 8px 0;
+	padding: 0;
+	text-align: center;
+	text-decoration: underline;
+}
+.ot-letterhead-bottom-rule {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-top: 1px solid #ada9a9;
+	clear: both;
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+.ot-print-letterhead table.ot-header-grid {
+	width: 100% !important;
+	max-width: none !important;
+	border-collapse: collapse;
+	margin-bottom: 0 !important;
+	border: 1px solid #ada9a9;
+	border-bottom: none;
+	box-sizing: border-box;
+}
+.ot-print-letterhead .ot-header-grid td,
+.ot-print-letterhead .ot-header-grid th {
+	border: none !important;
+	padding: 1px 2px !important;
+	vertical-align: middle;
+}
+.ot-print-letterhead .ot-header-grid td.tdbrd1 {
+	border: 1px solid #ada9a9 !important;
+}
+.ot-print-letterhead .ot-header-grid td.ot-logo-cell {
+	text-align: center !important;
+	vertical-align: middle !important;
+	padding: 8px 8px !important;
+}
+.ot-print-letterhead .ot-header-grid td.ot-logo-cell .ot-logo-holder {
+	display: inline-block;
+	text-align: center;
+	line-height: 0;
+	vertical-align: middle;
+}
+.ot-print-letterhead .ot-header-grid td.ot-logo-cell img {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+	height: auto;
+	vertical-align: middle;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+.ot-print-letterhead .ot-header-grid td.ot-nabh-cell {
+	text-align: center !important;
+	vertical-align: middle !important;
+	padding: 8px 8px !important;
+}
+.ot-print-letterhead .ot-header-grid .ot-nabh-stack {
+	display: inline-block;
+	text-align: center;
+	max-width: 100%;
+	vertical-align: middle;
+}
+.ot-print-letterhead .ot-header-grid .ot-nabh-img {
+	display: block;
+	margin: 0 auto 4px auto;
+	width: 80%;
+	max-width: 80%;
+	height: auto;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+.ot-print-letterhead .ot-header-grid .ot-nabh-stack .txtnabhlogo {
+	text-align: center !important;
+	margin: 0;
+	padding: 0;
+	line-height: 1.08;
+}
+.ot-patient-strip {
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+.ot-patient-strip .tdbrd {
+	color: #8a8a8a;
+	font-family: "Poppins Light", Poppins, sans-serif;
+	font-weight: normal;
+}
+.ot-patient-strip .txtallheading,
+.ot-patient-strip .txtallvalues {
+	color: #000000;
+	font-family: "Poppins Medium", "Poppins SemiBold", Poppins, sans-serif;
+	font-weight: 700;
+}
+.ot-print-letterhead .ot-header-grid td.tophdfnt,
+.ot-print-letterhead .ot-header-grid td.addrfont {
+	line-height: 1.1 !important;
+	padding: 1px 4px !important;
+}
+.ot-print-letterhead .ot-header-grid td.tophdfnt div,
+.ot-print-letterhead .ot-header-grid td.addrfont div {
+	margin: 0;
+	padding: 0;
+	line-height: inherit;
+}
+.ot-print-letterhead .ot-header-grid table.ot-dr-block {
+	width: 100%;
+	border-collapse: collapse;
+}
+.ot-print-letterhead .ot-header-grid table.ot-dr-block td {
+	text-align: center;
+	vertical-align: middle;
+	padding: 1px 4px !important;
+	line-height: 1.08 !important;
+}
+@media print {
+	@page { size: auto; margin: 0.1in 0.58in 0.1in 0.58in; }
+	.ot-patient-strip .tdbrd {
+		color: #8a8a8a !important;
+		font-family: "Poppins Light", Poppins, sans-serif !important;
+		font-weight: normal !important;
+	}
+	.ot-patient-strip .txtallheading,
+	.ot-patient-strip .txtallvalues {
+		color: #000000 !important;
+		font-family: "Poppins Medium", "Poppins SemiBold", Poppins, sans-serif !important;
+		font-weight: 700 !important;
+	}
+	a[href]:after { content: none !important; }
+}
+</style>
+<div class="ot-print-letterhead">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%;">
+  <tr>
+    <td align="left" valign="top" style="border:none;padding:0;">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tdbrd1 ot-header-grid">
+      <tr>
+        <td width="13%" rowspan="2" align="center" valign="middle" class="tdbrd1 ot-logo-cell"><span class="ot-logo-holder"><img src="http://127.0.0.1:8002/VLOGO2.jpg" width="75" height="86" alt="Vyawahare Netralaya" /></span></td>
+        <td colspan="2" align="left" valign="top" class="tdbrd1"><table width="99%" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td width="64%" class="tophdfnt"><div align="center">Vyawahare Netralaya &amp; Eye Bank, Amravati </div></td>
+          </tr>
+          <tr>
+            <td class="addrfont"><div align="center">V.M.V Road, Rathi Nagar, Amravati | 0721-2664880 | Mob : 9370109617 </div></td>
+          </tr>
+        </table></td>
+        <td width="17%" rowspan="2" align="center" valign="middle" class="tdbrd1 ot-nabh-cell">
+          <div class="ot-nabh-stack">
+            <img src="http://127.0.0.1:8002/nabhlogo2.png" alt="NABH" class="ot-nabh-img" />
+            <div class="txtnabhlogo">NABH &amp; ISO CERTIFIED</div>
+            <div class="txtnabhlogo">EYE HOSPITAL</div>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td width="36%" align="center" valign="middle" class="tdbrd1"><table class="ot-dr-block" width="100%" border="0" cellspacing="0" cellpadding="2">
+          <tr>
+            <td class="txtdrname"><strong>Dr. Neeta Vyawahare</strong></td>
+          </tr>
+          <tr>
+            <td class="txtdegree">MBBS, DO (Opthal)</td>
+          </tr>
+          <tr>
+            <td class="txtdegree">Regd. No. 070595</td>
+          </tr>
+        </table></td>
+        <td width="34%" align="center" valign="middle" class="tdbrd1"><table class="ot-dr-block" width="100%" border="0" cellspacing="0" cellpadding="2">
+          <tr>
+            <td class="txtdrname"><strong>Dr. Pravin Vyawahare</strong></td>
+          </tr>
+          <tr>
+            <td class="txtdegree">MBBS, MS (Opthal)</td>
+          </tr>
+          <tr>
+            <td class="txtdegree">Regd. No. 65374</td>
+          </tr>
+        </table></td>
+        </tr>
+    </table>
+    </td>
+  </tr>
+</table>
+
+<div class="ot-patient-strip">
+ <table width="100%" border="0" cellpadding="4" cellspacing="0" class="tblborder">
+    <tr>
+      <td width="21%" align="left" valign="middle" class="tdbrd">Name/Age/Gender</td>
+      <td width="39%" align="left" valign="middle" class="txtallheading">MR. RAJAT PADMAKAR DHANWALKAR / 30 / Male</td>
+      <td width="10%" align="left" valign="middle" class="tdbrd">MRD No</td>
+      <td width="10%" align="center" valign="middle" class="txtallheading">1</td>
+      <td width="7%" align="center" valign="middle" class="tdbrd">DOA</td>
+      <td width="13%" align="center" valign="middle" class="txtallvalues">29/04/2026</td>
+    </tr>
+    <tr>
+      <td align="left" valign="middle" class="tdbrd">Address</td>
+      <td align="left" valign="middle" class="txtallvalues">34, SHESH NAGAR, KHARBI ROAD, NAGPUR</td>
+      <td align="center" valign="middle" class="tdbrd">Mobile</td>
+      <td align="center" valign="middle" class="txtallvalues">9595454907</td>
+      <td align="center" valign="middle" class="tdbrd">UHID No</td>
+      <td align="center" valign="middle" class="txtallheading">7387</td>
+    </tr>
+  </table>
+</div>
+
+<div class="ot-letterhead-bottom-rule" aria-hidden="true"></div>
+</div>
+
+
+<div class="pac-form-fill">
+
+<div class="pac-form-main">
+
+<div class="pac-box pac-box-operation">
+<p class="pac-op-line"><b>Operation Planed :</b> OS Phaco WITH IOL</p>
+<p class="pac-op-line pac-op-diagnosis-line"><b>Diagnosis :</b> &nbsp;</p>
+</div>
+
+<div class="pac-section pac-section-monitor">
+
+<h3>PAC (PreAnesthetic Checkup)</h3>
+
+<div class="pac-box pac-box-monitor">
+<p><b>Medical History</b> <span class="pac-medical-history-detail">DM / HT</span></p>
+<p class="pac-allergy-row"><b>Allergy</b> Yes / No <span class="pac-allergy-ruled" role="presentation">&nbsp;</span></p>
+
+<p><b>O/E -</b> General Condition - Mod / Fair / Poor</p>
+
+<div class="pac-vitals-row pac-vitals-row--inline-fill" role="group" aria-label="Vitals">
+	<div class="pac-vital-field"><span class="pac-vital-label">Pulse</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">BP</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">RR</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">RS</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">CVS</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">Spo2</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">ASA</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+</div>
+</div>
+
+</div><!-- .pac-section-monitor PAC -->
+
+<div class="pac-section pac-section-monitor">
+
+<h3>Intra Operative Monitoring</h3>
+
+<div class="pac-box pac-box-monitor">
+<p><b>Type of Anesthesia</b> &ndash; MAC / LA / Sedation / GA without ETT / GA with ETT</p>
+
+<p><b>O/E -</b> General Condition - Mod / Fair / Poor</p>
+<div class="pac-vitals-row pac-vitals-row--inline-fill" role="group" aria-label="Vitals">
+	<div class="pac-vital-field"><span class="pac-vital-label">Pulse</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">BP</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">RR</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">RS</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">CVS</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">Spo2</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+</div>
+<p class="pac-remark-line pac-postop-remark pac-intra-medicine-given"><span class="pac-postop-remark-lbl"><b>Medicine given</b></span><span class="pac-postop-remark-full" role="presentation">&nbsp;</span></p>
+</div>
+
+</div><!-- .pac-section-monitor Intra -->
+
+<div class="pac-section pac-section-monitor pac-section-postop">
+
+<h3>Post Operative Monitoring</h3>
+
+<div class="pac-box pac-box-postop">
+<div class="pac-vitals-row pac-vitals-row--inline-fill" role="group" aria-label="Vitals">
+	<div class="pac-vital-field"><span class="pac-vital-label">Pulse</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">BP</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">RR</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">RS</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">CVS</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+	<div class="pac-vital-field"><span class="pac-vital-label">Spo2</span><span class="pac-vital-line" role="presentation">&nbsp;</span></div>
+</div>
+<p class="pac-remark-line pac-postop-remark pac-postop-remark-gap"><span class="pac-postop-remark-lbl"><b>Remark</b></span><span class="pac-postop-remark-full" role="presentation">&nbsp;</span></p>
+<p class="pac-postop-fit"><b>Patient Is Fit For Discharge</b></p>
+</div>
+
+<div class="pac-postop-signrow pac-postop-signrow-outside">
+	<div class="pac-postop-sign-left">
+		<div class="pac-postop-sign-name-line">
+			<span class="pac-postop-sign-left-lbl">Name Of Anesthesiologist</span>
+			<span class="pac-postop-sign-name-pad" role="presentation">&nbsp;</span>
+		</div>
+	</div>
+	<div class="pac-postop-sign-right">
+		<div class="pac-postop-sign-signline">
+			<span class="pac-postop-sign-right-lbl">Sign</span>
+			<span class="pac-postop-sign-pad" role="presentation">&nbsp;</span>
+		</div>
+		<div class="pac-postop-sign-inline-date">29/04/2026</div>
+	</div>
+</div>
+
+</div><!-- .pac-section-monitor Post Op -->
+
+</div>
+<!-- .pac-form-main -->
+
+</div>
+<!-- /.pac-form-fill -->
+
+<style>@media print { @page { size: A4 !important; margin: 8mm 14mm !important; } }</style></body>
+</html>

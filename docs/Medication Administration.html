@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medication Administration Record</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        .med-admin-form {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        /* Outer div draws full box ù Chrome print often drops tableùs right edge with border-collapse */
+        .med-table-shell {
+            border: 1px solid #ada9a9;
+            box-sizing: border-box;
+            width: 100%;
+            margin-bottom: 16px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .med-table-shell table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+            border: 0;
+            box-sizing: border-box;
+        }
+        .med-table-shell th,
+        .med-table-shell td {
+            padding: 8px 6px;
+            text-align: left;
+            vertical-align: top;
+            border-right: 1px solid #ada9a9;
+            border-bottom: 1px solid #ada9a9;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .med-table-shell th:first-child,
+        .med-table-shell td:first-child {
+            border-left: 0;
+        }
+        .med-table-shell th:last-child,
+        .med-table-shell td:last-child {
+            border-right: 0;
+        }
+        .med-table-shell tr:last-child th,
+        .med-table-shell tr:last-child td {
+            border-bottom: 0;
+        }
+        .med-admin-form .section {
+            margin-bottom: 12px;
+        }
+        .med-admin-form .text-center { text-align: center; }
+        @media print {
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            body {
+                font-size: 11pt !important;
+                line-height: 1.45 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .med-admin-form {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .med-table-shell {
+                margin-bottom: 12px !important;
+                page-break-inside: avoid;
+                border: 1px solid #ada9a9 !important;
+            }
+            .med-table-shell th,
+            .med-table-shell td {
+                padding: 4px 5px !important;
+                border-right: 1px solid #ada9a9 !important;
+                border-bottom: 1px solid #ada9a9 !important;
+            }
+            .med-table-shell th:first-child,
+            .med-table-shell td:first-child {
+                border-left: 0 !important;
+            }
+            .med-table-shell th:last-child,
+            .med-table-shell td:last-child {
+                border-right: 0 !important;
+            }
+            .med-table-shell tr:last-child th,
+            .med-table-shell tr:last-child td {
+                border-bottom: 0 !important;
+            }
+            .med-admin-form .section {
+                margin-bottom: 8px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="med-admin-form">
+
+    <div class="section">
+        Diagnosis:___________________________________________________________________<br>
+        Surgery: _____________________________________________________________________
+    </div>
+
+    <div class="med-table-shell">
+    <table>
+        <tr>
+            <th>Pre-Surgery Medication/ drops given</th>
+            <th>Frequency/ Intervals</th>
+            <th>Date & Time</th>
+            <th>Signature</th>
+        </tr>
+        <tr>
+            <td>Pre-Surgery ù TROPICACYL PLUS EYE DROP</td>
+            <td>1 Drop Every 10 minutes 4 times</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><br></td><td></td><td></td><td></td>
+        </tr>
+    </table>
+    </div>
+
+    <div class="section">
+        Betadine painted around the eye <br>
+        <br>
+Name of Nurse: _____________________Sign Of Nurse & Date ___________________ </div>
+
+    <div class="med-table-shell">
+    <table>
+        <tr>
+            <th>Sr. No.</th>
+            <th>Medication Order </th>
+            <th>Frequency/ Intervals</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Pre-Surgery ù TROPICACYL PLUS EYE DROP </td>
+            <td>1 Drop Every 10 minutes 4 times</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>
+                Post Surgery ù TAB ZOXON,<br>
+                TAB NAPARA-D(SOS),<br>
+                MOXIROOT EYE DROP,<br>
+                IDYLON EYE DROP,<br>
+            AMFINAC EYE DROP</td>
+            <td>AS PER DISCHARGE CARD </td>
+        </tr>
+    </table>
+    </div>
+    
+    <div class="section">
+        <em>Post surgery medicines are also mentioned in Discharge summary given to the patient. </em>    </div>
+
+    <div style="margin-top: 24px;">
+    Signature of the Doctor : _______________________________</div>
+
+</div>
+
+</body>
+</html>

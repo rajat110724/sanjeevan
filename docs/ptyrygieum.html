@@ -1,0 +1,370 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Pterygium Consent</title>
+<style type="text/css">
+body.ptyrygieum-consent-doc {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 2;
+  color: #000;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+body.ptyrygieum-consent-doc table { width: 100%; border-collapse: collapse; box-sizing: border-box; }
+body.ptyrygieum-consent-doc td,
+body.ptyrygieum-consent-doc p,
+body.ptyrygieum-consent-doc li { text-align: justify; line-height: 2; }
+body.ptyrygieum-consent-doc p[align="center"],
+body.ptyrygieum-consent-doc td[align="center"] { text-align: center; }
+body.ptyrygieum-consent-doc .pty-dr-sig { text-align: right; margin: 0.2em 0 0; }
+body.ptyrygieum-consent-doc .ot-doc-form-title {
+  margin: 0;
+  padding: 10px 0 12px;
+  line-height: 2;
+}
+/* One sheet: main column; middle flex pushes doctor block to bottom; fill hidden on screen */
+body.ptyrygieum-consent-doc tr.pty-single-page .pty-print-page-stretch { display: flex; flex-direction: column; min-height: 0; }
+body.ptyrygieum-consent-doc tr.pty-single-page .cc-page2-flexfill { display: none; }
+body.ptyrygieum-consent-doc tr.pty-single-page .pty-surgery-section-heading { margin: 0.35em 0 0.3em; line-height: 2; }
+body.ptyrygieum-consent-doc tr.pty-single-page .pty-prose-top p,
+body.ptyrygieum-consent-doc tr.pty-single-page .pty-surgery-browse { line-height: inherit; }
+body.ptyrygieum-consent-doc tr.pty-single-page .pty-surgery-browse li { line-height: 2; }
+body.ptyrygieum-consent-doc .pty-patient-sigs { margin: 0.4em 0 0.15em; }
+body.ptyrygieum-consent-doc .pty-doc-footer { margin-top: 0; }
+body.ptyrygieum-consent-doc .cc-bottom-block.pty-patient-sigs { margin-top: 0.5em; }
+body.ptyrygieum-consent-doc .cc-sig-grid { display: flex; gap: 28px; width: 100%; box-sizing: border-box; }
+body.ptyrygieum-consent-doc .cc-sig-col { flex: 1; min-width: 0; }
+body.ptyrygieum-consent-doc .cc-sig-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 0.9em; }
+body.ptyrygieum-consent-doc .cc-sig-lbl { white-space: nowrap; flex-shrink: 0; }
+body.ptyrygieum-consent-doc .cc-sig-dots {
+  flex: 1; min-width: 2.5em; min-height: 1.15em; border-bottom: 1px dotted #000; display: block;
+}
+body.ptyrygieum-consent-doc .cc-sig-dots.cc-date-dots { flex: 0 1 10em; min-width: 7em; }
+body.ptyrygieum-consent-doc .cc-doctor-declaration { margin: 1.1em 0 0.25em; }
+body.ptyrygieum-consent-doc .cc-decl-title { text-align: center; font-size: 1.05em; font-weight: 700; margin: 0 0 0.5em; line-height: 2; }
+body.ptyrygieum-consent-doc .cc-decl-body { text-align: justify; margin: 0.35em 0 0.75em; line-height: 2; }
+body.ptyrygieum-consent-doc .cc-doc-sig-lbl { text-align: right; margin: 0.15em 0 0.35em; line-height: 2; }
+body.ptyrygieum-consent-doc .cc-date-names { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; width: 100%; box-sizing: border-box; }
+body.ptyrygieum-consent-doc .cc-date-line { display: flex; align-items: baseline; gap: 6px; }
+body.ptyrygieum-consent-doc .cc-doc-names { text-align: right; }
+body.ptyrygieum-consent-doc .cc-footer-doa-date {
+  white-space: nowrap;
+  font-weight: 400;
+  padding-left: 2px;
+}
+body.ptyrygieum-consent-doc .cc-date-names .cc-doc-names-stack {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: stretch;
+}
+body.ptyrygieum-consent-doc .cc-doc-names-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: right;
+  gap: 0.35em;
+}
+body.ptyrygieum-consent-doc .cc-doc-names-stack .cc-doc-names,
+body.ptyrygieum-consent-doc .cc-doc-names-stack .cc-doc-sig-lbl {
+  text-align: right;
+  width: 100%;
+  box-sizing: border-box;
+}
+body.ptyrygieum-consent-doc .cc-doc-names-stack .cc-doc-sig-lbl { margin: 0; }
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; }
+  body.ptyrygieum-consent-doc {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    font-size: 7.65pt !important;
+    line-height: 2 !important;
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.ptyrygieum-consent-doc table { width: 100% !important; border-collapse: collapse !important; }
+  body.ptyrygieum-consent-doc table > tbody > tr > td,
+  body.ptyrygieum-consent-doc table table td {
+    padding: 0 2px !important;
+    vertical-align: top !important;
+    line-height: 2 !important;
+  }
+  body.ptyrygieum-consent-doc table > tbody > tr:first-child td {
+    line-height: 2 !important;
+  }
+  body.ptyrygieum-consent-doc table > tbody > tr:first-child p {
+    margin: 0.12em 0 !important;
+    line-height: 2 !important;
+  }
+  body.ptyrygieum-consent-doc tr.pty-single-page .pty-surgery-section-heading,
+  body.ptyrygieum-consent-doc tr.pty-single-page .pty-surgery-section-heading strong {
+    margin: 0.1em 0 0.15em !important;
+    font-size: 8.4pt !important;
+    line-height: 2 !important;
+  }
+  body.ptyrygieum-consent-doc td,
+  body.ptyrygieum-consent-doc p,
+  body.ptyrygieum-consent-doc li {
+    text-align: justify !important;
+  }
+  body.ptyrygieum-consent-doc ol,
+  body.ptyrygieum-consent-doc ul {
+    margin: 0.2em 0 0.3em !important;
+    padding-left: 1.12em !important;
+  }
+  body.ptyrygieum-consent-doc li {
+    margin: 0.12em 0 !important;
+    line-height: 2 !important;
+  }
+  body.ptyrygieum-consent-doc p { margin: 0.18em 0 !important; line-height: 2 !important; }
+  body.ptyrygieum-consent-doc p[align="center"],
+  body.ptyrygieum-consent-doc td[align="center"] {
+    text-align: center !important;
+  }
+  body.ptyrygieum-consent-doc .ot-print-letterhead { margin: 0 0 2px 0 !important; }
+  body.ptyrygieum-consent-doc .ot-doc-form-title {
+    margin: 0 !important;
+    padding: 6pt 0 5pt !important;
+    font-size: 9.4pt !important;
+    line-height: 2 !important;
+  }
+  body.ptyrygieum-consent-doc .ot-patient-frame { border: 1px solid #ada9a9 !important; }
+  body.ptyrygieum-consent-doc .ot-patient-strip .ot-patient-tbl td {
+    padding: 3pt 5pt !important;
+    font-size: 7.1pt !important;
+    line-height: 2 !important;
+    border-color: #ada9a9 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: 1px solid #ada9a9 !important;
+    border-bottom: 1px solid #ada9a9 !important;
+  }
+  body.ptyrygieum-consent-doc .ot-patient-strip .ot-patient-tbl tr td:last-child { border-right: none !important; }
+  body.ptyrygieum-consent-doc .ot-patient-strip .ot-patient-tbl tr:last-child td { border-bottom: none !important; }
+  body.ptyrygieum-consent-doc .ot-letterhead-bottom-rule { margin-top: 0 !important; }
+  body.ptyrygieum-consent-doc .ot-header-grid td,
+  body.ptyrygieum-consent-doc .ot-header-grid th { padding: 0 2px !important; }
+  body.ptyrygieum-consent-doc .ot-print-letterhead .ot-header-grid td.ot-logo-cell img,
+  body.ptyrygieum-consent-doc .ot-print-letterhead .ot-header-grid .ot-nabh-img {
+    max-height: 36px !important;
+    width: auto !important;
+  }
+  /* One A4: main column + flex grow pins डॉक्टरांचे द्वारा घोषणा to bottom; no 2nd sheet */
+  body.ptyrygieum-consent-doc tr.pty-single-page { page-break-before: auto; break-before: auto; }
+  body.ptyrygieum-consent-doc tr.pty-single-page > td { padding: 0 2px 0 !important; vertical-align: top !important; }
+  body.ptyrygieum-consent-doc tr.pty-single-page .pty-print-page-stretch {
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box;
+    min-height: 208mm;
+  }
+  body.ptyrygieum-consent-doc tr.pty-single-page .pty-prose-top,
+  body.ptyrygieum-consent-doc tr.pty-single-page .pty-surgery-browse { flex: 0 0 auto !important; }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-bottom-block.pty-patient-sigs {
+    flex: 0 0 auto !important;
+    margin: 0.3em 0 0.15em !important;
+    page-break-inside: avoid;
+  }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-page2-flexfill {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-height: 0.1mm;
+  }
+  body.ptyrygieum-consent-doc tr.pty-single-page .pty-doc-footer {
+    flex: 0 0 auto !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  body.ptyrygieum-consent-doc tr.pty-single-page .pty-patient-sigs .cc-sig-line { margin-bottom: 0.5em !important; }
+  body.ptyrygieum-consent-doc tr.pty-single-page .pty-patient-sigs .cc-sig-grid { gap: 24px !important; }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-doctor-declaration {
+    margin: 0 !important;
+    padding: 0.5em 0 0 !important;
+    border-top: 0.4pt solid #b8b8b8 !important;
+  }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-doc-sig-lbl { margin: 0.1em 0 0.2em !important; }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-date-names { align-items: flex-end !important; }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-decl-title { line-height: 2 !important; }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-decl-body { line-height: 2 !important; }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-doc-sig-lbl { line-height: 2 !important; }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-doc-names { line-height: 2 !important; }
+  body.ptyrygieum-consent-doc tr.pty-print-spacer td {
+    height: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+    border: none !important;
+  }
+  body.ptyrygieum-consent-doc tr.pty-print-sig-gap td {
+    padding: 2px 2px !important;
+    line-height: 2 !important;
+    height: auto !important;
+  }
+  body.ptyrygieum-consent-doc td.pty-doctor-cell {
+    padding-top: 1px !important;
+    padding-bottom: 0 !important;
+  }
+  body.ptyrygieum-consent-doc td.pty-doctor-cell p {
+    margin: 0.1em 0 !important;
+    line-height: 2 !important;
+    font-size: 8pt !important;
+  }
+  body.ptyrygieum-consent-doc td.pty-doctor-cell p strong {
+    line-height: 2 !important;
+  }
+  body.ptyrygieum-consent-doc .pty-dr-sig {
+    display: block !important;
+    text-align: right !important;
+    margin: 0.15em 0 0 !important;
+    padding: 0 !important;
+    line-height: 2 !important;
+    font-size: 8pt !important;
+  }
+  body.ptyrygieum-consent-doc .cc-bottom-block { margin-top: 0.25em; }
+  body.ptyrygieum-consent-doc .cc-sig-grid {
+    display: flex; gap: 28px; width: 100%; box-sizing: border-box;
+  }
+  body.ptyrygieum-consent-doc .cc-sig-col { flex: 1; min-width: 0; }
+  body.ptyrygieum-consent-doc .cc-sig-line {
+    display: flex; align-items: baseline; gap: 6px; margin-bottom: 0.9em;
+  }
+  body.ptyrygieum-consent-doc .cc-sig-lbl { white-space: nowrap; flex-shrink: 0; }
+  body.ptyrygieum-consent-doc .cc-sig-dots {
+    flex: 1; min-width: 2.5em; min-height: 1.15em; border-bottom: 1px dotted #000; display: block;
+  }
+  body.ptyrygieum-consent-doc .cc-sig-dots.cc-date-dots { flex: 0 1 10em; min-width: 7em; }
+  body.ptyrygieum-consent-doc .cc-doctor-declaration { margin: 1.1em 0 0.25em; }
+  body.ptyrygieum-consent-doc .cc-decl-title {
+    text-align: center; font-size: 1.05em; font-weight: 700; margin: 0 0 0.5em; line-height: 2;
+  }
+  body.ptyrygieum-consent-doc .cc-decl-body { text-align: justify; margin: 0.35em 0 0.75em; line-height: 2; }
+  body.ptyrygieum-consent-doc .cc-doc-sig-lbl {
+    text-align: right; margin: 0.15em 0 0.35em; line-height: 2;
+  }
+  body.ptyrygieum-consent-doc .cc-date-names {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; width: 100%; box-sizing: border-box;
+  }
+  body.ptyrygieum-consent-doc .cc-date-line { display: flex; align-items: baseline; gap: 6px; }
+  body.ptyrygieum-consent-doc .cc-footer-doa-date {
+    white-space: nowrap !important;
+    font-weight: 400 !important;
+    padding-left: 2px !important;
+  }
+  body.ptyrygieum-consent-doc .cc-date-names .cc-doc-names-stack {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-items: stretch !important;
+  }
+  body.ptyrygieum-consent-doc .cc-doc-names-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.35em !important;
+  }
+  body.ptyrygieum-consent-doc .cc-doc-names-stack .cc-doc-names,
+  body.ptyrygieum-consent-doc .cc-doc-names-stack .cc-doc-sig-lbl {
+    text-align: right !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+  }
+  body.ptyrygieum-consent-doc tr.pty-single-page .cc-doc-names-stack .cc-doc-sig-lbl {
+    margin: 0 !important;
+    text-align: right !important;
+    line-height: 2 !important;
+  }
+  body.ptyrygieum-consent-doc .cc-doc-sig-lbl,
+  body.ptyrygieum-consent-doc .cc-doc-names { text-align: right !important; }
+  body.ptyrygieum-consent-doc .cc-decl-title { text-align: center !important; }
+  body.ptyrygieum-consent-doc .cc-sig-dots {
+    border-bottom: 1px dotted #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}
+</style>
+</head>
+
+<body class="ptyrygieum-consent-doc">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr class="pty-single-page">
+    <td colspan="2" align="left" valign="top">
+      <div class="pty-print-page-stretch">
+        <div class="pty-prose-top">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td align="left" valign="top"><p>&#2350;&#2368;&#2332;&#2368; &#2349;&#2366;&#2359;&#2366; &#2360;&#2350;&#2332;&#2340;&#2379; &#2340;&#2381;&#2351;&#2366; &#2349;&#2366;&#2359;&#2375;&#2340; &#2350;&#2354;&#2366; &#2360;&#2350;&#2332;&#2366;&#2357;&#2369;&#2344;  &#2360;&#2366;&#2306;&#2327;&#2368;&#2340;&#2354;&#2381;&#2351;&#2366; &#2327;&#2375;&#2354;&#2375; &#2310;&#2361;&#2375; &#2325;&#2368;, &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; Conjunctiva &#2330;&#2368;  &#2319;&#2325; &#2341;&#2352; &#2348;&#2369;&#2348;&#2369;&#2355;&#2366;&#2357;&#2352; &#2357;&#2366;&#2338;&#2340; &#2310;&#2361;&#2375; &#2332;&#2381;&#2351;&#2366;&#2354;&#2366; &#2335;&#2375;&#2352;&#2367;&#2332;&#2367;&#2351;&#2350; &#2330;&#2368; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2325;&#2352;&#2370;&#2344; &#2325;&#2366;&#2338;&#2366;&#2351;&#2330;&#2375; &#2310;&#2361;&#2375;.  &#2340;&#2381;&#2351;&#2366;&#2348;&#2366;&#2348;&#2340; &#2350;&#2354;&#2366; &#2326;&#2366;&#2354;&#2368;&#2354; &#2350;&#2366;&#2361;&#2367;&#2340;&#2368; &#2360;&#2350;&#2332;&#2366;&#2357;&#2369;&#2344; &#2360;&#2366;&#2306;&#2327;&#2367;&#2340;&#2354;&#2368; &#2310;&#2361;&#2375;. <br />
+          - &nbsp;&nbsp;&nbsp;&nbsp; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366;&#2344;&#2306;&#2340;&#2352;&#2361;&#2368;  &#2348;&#2369;&#2348;&#2369;&#2355;&#2366;&#2357;&#2352; &#2335;&#2367;&#2325; &#2352;&#2366;&#2361;&#2369; &#2358;&#2325;&#2340;&#2375;. <br />
+          - &nbsp;&nbsp;&nbsp;&nbsp; &#2340;&#2379;  &#2341;&#2352; &#2348;&#2369;&#2348;&#2369;&#2355;&#2366;&#2357;&#2352; &#2346;&#2369;&#2344;&#2381;&#2361;&#2366; &#2310;&#2354;&#2381;&#2351;&#2366;&#2360; &#2340;&#2381;&#2351;&#2366;&#2330;&#2368; &#2346;&#2352;&#2340; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2368;&#2330; &#2327;&#2352;&#2332; &#2346;&#2337;&#2370; &#2358;&#2325;&#2340;&#2375;. <br />
+          - &nbsp;&nbsp;&nbsp;&nbsp; &#2351;&#2366;  &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2344;&#2306;&#2340;&#2352; &#2342;&#2371;&#2359;&#2381;&#2335;&#2368;&#2350;&#2343;&#2381;&#2351;&#2375; &#2360;&#2369;&#2343;&#2366;&#2352; &#2361;&#2379;&#2314; &#2358;&#2325;&#2340;&#2379; &#2325;&#2367;&#2306;&#2357;&#2366; &#2342;&#2371;&#2359;&#2381;&#2335;&#2368; &#2325;&#2350;&#2368; &#2361;&#2379;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2346;&#2339; &#2358;&#2325;&#2381;&#2351;&#2340;&#2366;  &#2346;&#2339; &#2309;&#2360;&#2340;&#2375;. <br />
+          -&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &#2335;&#2375;&#2352;&#2375;&#2332;&#2368;&#2351;&#2350;  &#2346;&#2352;&#2340; &#2344; &#2351;&#2375;&#2339;&#2381;&#2351;&#2366;&#2360;&#2366;&#2336;&#2368; &#2340;&#2381;&#2351;&#2366; &#2337;&#2379;&#2355;&#2381;&#2351;&#2366;&#2340;&#2368;&#2354;/&#2342;&#2369;&#2360;&#2353;&#2381;&#2351;&#2366; &#2337;&#2379;&#2355;&#2381;&#2351;&#2366;&#2340;&#2368;&#2354; Conjunctival Graft &#2330;&#2368;  &#2327;&#2352;&#2332; &#2346;&#2337;&#2340;&#2375;. <br />
+          -&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &#2332;&#2352;  Inj. Mitomicyn-c &#2354;&#2366;&#2357;&#2339;&#2381;&#2351;&#2366;&#2330;&#2366; &#2344;&#2367;&#2352;&#2381;&#2339;&#2351; &#2340;&#2332;&#2381;&#2334;&#2366;&#2306;&#2344;&#2368; &#2328;&#2375;&#2340;&#2354;&#2366; &#2309;&#2360;&#2375;&#2354; &#2340;&#2352;  &#2340;&#2381;&#2351;&#2366;&#2350;&#2369;&#2355;&#2375; Sclera &#2346;&#2366;&#2340;&#2355; &#2361;&#2379;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2358;&#2325;&#2381;&#2351;&#2340;&#2366; &#2309;&#2360;&#2340;&#2375;. <br />
+          -&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2330;&#2381;&#2351;&#2366;  &#2337;&#2379;&#2355;&#2381;&#2351;&#2366;&#2350;&#2343;&#2381;&#2351;&#2375; &#2325;&#2366;&#2361;&#2368; &#2342;&#2367;&#2357;&#2360;&#2366;&#2346;&#2352;&#2381;&#2351;&#2306;&#2340; &#2354;&#2366;&#2354;&#2368; &#2330;&#2367;&#2346;&#2335; &#2346;&#2366;&#2339;&#2368; &#2357; &#2326;&#2369;&#2346;&#2354;&#2381;&#2351;&#2366;&#2360;&#2366;&#2352;&#2326;&#2375; &#2357;&#2366;&#2335;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2340;&#2325;&#2381;&#2352;&#2366;&#2352;  &#2360;&#2366;&#2350;&#2366;&#2344;&#2381;&#2351; &#2309;&#2360;&#2340;&#2375;. <br />
+          -&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &#2332;&#2344;&#2381;&#2340;&#2369;&#2360;&#2306;&#2325;&#2381;&#2352;&#2350;&#2339;&#2366;&#2330;&#2366;  &#2343;&#2379;&#2325;&#2366; &#2351;&#2366;&#2361;&#2368; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2340; &#2309;&#2360;&#2340;&#2379;. </p></td>
+      </tr>
+    </table>
+        </div>
+        <div class="pty-surgery-browse">
+        <p class="pty-surgery-section-heading"><strong>&#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2360;&#2366;&#2336;&#2368;  &#2360;&#2306;&#2350;&#2340;&#2368; :-</strong><strong> </strong></p>
+          <table width="100%" border="0" cellspacing="0" cellpadding="0">
+      <tr>
+        <td align="left" valign="top"><ol>
+          <li>&#2350;&#2368; &#2351;&#2366;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2337;&#2377;.  &#2346;&#2381;&#2352;&#2357;&#2367;&#2339; &#2357;&#2381;&#2351;&#2357;&#2361;&#2366;&#2352;&#2375;/&#2337;&#2377;. &#2344;&#2367;&#2340;&#2366; &#2357;&#2381;&#2351;&#2357;&#2361;&#2366;&#2352;&#2375; &#2351;&#2366;&#2306;&#2344;&#2366; &#2357; &#2340;&#2381;&#2351;&#2366;&#2306;&#2330;&#2381;&#2351;&#2366; &#2360;&#2366;&#2361;&#2351;&#2381;&#2351;&#2325;&#2366;&#2306;&#2344;&#2366; &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2313;&#2332;&#2357;&#2381;&#2351;&#2366; /  &#2337;&#2366;&#2357;&#2381;&#2351;&#2366; &#2337;&#2379;&#2355;&#2381;&#2351;&#2366;&#2330;&#2375; &#2335;&#2375;&#2352;&#2367;&#2332;&#2367;&#2351;&#2350;&#2330;&#2368; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2360;&#2336;&#2368; &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340; &#2310;&#2361;&#2379;&#2340;. </li>
+        </ol>
+          &#2313;&#2346;&#2330;&#2366;&#2352;&#2366; &#2342;&#2352;&#2350;&#2381;&#2351;&#2366;&#2344; &#2357; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375; &#2342;&#2352;&#2350;&#2381;&#2351;&#2366;&#2344; &#2357;&#2375;&#2355;&#2375;&#2357;&#2352;  &#2313;&#2342;&#2381;&#2349;&#2357;&#2339;&#2366;&#2353;&#2381;&#2351;&#2366; &#2360;&#2350;&#2360;&#2381;&#2351;&#2375;&#2357;&#2352; / &#2309;&#2337;&#2330;&#2339;&#2368;&#2357;&#2352; &#2337;&#2377;&#2325;&#2381;&#2335;&#2352;&#2366;&#2306;&#2344;&#2366; &#2346;&#2352;&#2367;&#2360;&#2381;&#2341;&#2367;&#2340;&#2368; &#2346;&#2381;&#2352;&#2350;&#2366;&#2339;&#2375; &#2313;&#2346;&#2330;&#2366;&#2352; &#2357;  &#2360;&#2366;&#2306;&#2327;&#2368;&#2340;&#2354;&#2381;&#2351;&#2366;&#2358;&#2367;&#2357;&#2366;&#2351; &#2357;&#2375;&#2327;&#2355;&#2368; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2310;&#2357;&#2358;&#2381;&#2351;&#2325;&#2340;&#2366; &#2349;&#2366;&#2360;&#2370; &#2358;&#2325;&#2340;&#2375; &#2351;&#2366;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2350;&#2368; &#2309;&#2358;&#2368;  &#2346;&#2352;&#2367;&#2360;&#2381;&#2341;&#2367;&#2340;&#2368; &#2344;&#2367;&#2352;&#2381;&#2350;&#2366;&#2339; &#2333;&#2366;&#2354;&#2381;&#2351;&#2366;&#2360; &#2357;&#2375;&#2327;&#2355;&#2381;&#2351;&#2366; &#2346;&#2381;&#2352;&#2325;&#2366;&#2352;&#2330;&#2375; &#2313;&#2346;&#2330;&#2366;&#2352; &#2309;&#2341;&#2357;&#2366; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368;  &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340;&#2379; &#2310;&#2361;&#2375;.
+<ol>
+            <li>&#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366;&#2330;&#2368;  &#2357;&#2367;&#2343;&#2368; &#2313;&#2342;&#2381;&#2342;&#2375;&#2358; &#2357; &#2340;&#2381;&#2351;&#2366;&#2360;&#2366;&#2336;&#2368; &#2346;&#2352;&#2381;&#2351;&#2366;&#2351;&#2368; &#2313;&#2346;&#2330;&#2366;&#2352; &#2351;&#2366;&#2348;&#2366;&#2348;&#2340; &#2350;&#2354;&#2366; &#2346;&#2369;&#2352;&#2381;&#2339; &#2350;&#2366;&#2361;&#2367;&#2340;&#2368; &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2340; &#2310;&#2354;&#2368; &#2310;&#2361;&#2375; &#2357;  &#2340;&#2368; &#2350;&#2354;&#2366; &#2357;&#2381;&#2351;&#2357;&#2360;&#2381;&#2341;&#2367;&#2340; &#2360;&#2350;&#2332;&#2354;&#2368; &#2310;&#2361;&#2375;.<strong> </strong></li>
+            <li>&#2350;&#2354;&#2366;/&#2310;&#2350;&#2381;&#2361;&#2366;&#2354;&#2366;  &#2310;&#2332;&#2366;&#2352;&#2346;&#2339;&#2366;&#2348;&#2342;&#2381;&#2342;&#2354; / &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2366;&#2344;&#2306;&#2340;&#2352; &#2346;&#2370;&#2352;&#2381;&#2339; &#2342;&#2367;&#2360;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2325;&#2367;&#2306;&#2357;&#2366; &#2360;&#2381;&#2357;&#2360;&#2381;&#2341; &#2361;&#2379;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2358;&#2366;&#2360;&#2381;&#2357;&#2340;&#2368;  &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2340; &#2310;&#2354;&#2375;&#2354;&#2368; &#2344;&#2366;&#2361;&#2368; &#2357; &#2340;&#2381;&#2351;&#2366;&#2348;&#2366;&#2348;&#2340; &#2350;&#2366;&#2333;&#2368; &#2325;&#2360;&#2354;&#2368;&#2361;&#2368; &#2340;&#2325;&#2381;&#2352;&#2366;&#2352; &#2352;&#2366;&#2361;&#2339;&#2366;&#2352; &#2344;&#2366;&#2361;&#2368;. </li>
+            <li>&#2310;&#2357;&#2358;&#2381;&#2351;&#2325;&#2340;&#2375;&#2344;&#2369;&#2360;&#2366;&#2352; Local Anasthesia (&#2347;&#2325;&#2381;&#2340; &#2337;&#2379;&#2355;&#2366; &#2344;&#2367;&#2352;&#2381;&#2332;&#2367;&#2357; &#2325;&#2352;&#2339;&#2375;) &#2325;&#2367;&#2306;&#2357;&#2366; General Anasthesia (&#2346;&#2369;&#2352;&#2381;&#2339;  &#2348;&#2375;&#2358;&#2369;&#2342;&#2381;&#2343; &#2325;&#2352;&#2339;&#2375;) &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2330;&#2366; &#2310;&#2350;&#2381;&#2361;&#2368; &#2337;&#2377;&#2325;&#2381;&#2335;&#2352;&#2366;&#2306;&#2344;&#2366; &#2309;&#2343;&#2367;&#2325;&#2366;&#2352; &#2342;&#2367;&#2354;&#2366; &#2310;&#2361;&#2375;. &#2348;&#2375;&#2358;&#2369;&#2342;&#2381;&#2343;&#2325;&#2352;&#2339;&#2366;&#2330;&#2375; &#2325;&#2366;&#2350;  &#2332;&#2379;&#2326;&#2368;&#2350;&#2346;&#2370;&#2352;&#2381;&#2339; &#2309;&#2360;&#2354;&#2375; &#2340;&#2352;&#2368; &#2342;&#2369;&#2326;&#2339;&#2381;&#2351;&#2366;&#2346;&#2366;&#2360;&#2370;&#2344; &#2310;&#2352;&#2366;&#2350; &#2350;&#2367;&#2355;&#2339;&#2381;&#2351;&#2366;&#2360;&#2366;&#2336;&#2368; &#2350;&#2368;/ &#2310;&#2350;&#2381;&#2361;&#2368; &#2348;&#2375;&#2358;&#2369;&#2342;&#2381;&#2343; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2360;  &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340; &#2310;&#2361;&#2379;&#2340;.<strong> </strong></li>
+          </ol>
+          &#2348;&#2343;&#2367;&#2352;&#2368;&#2325;&#2352;&#2339; &#2340;&#2332;&#2381;&#2334; &#2357; &#2348;&#2375;&#2358;&#2369;&#2342;&#2381;&#2343; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2330;&#2381;&#2351;&#2366; &#2346;&#2342;&#2381;&#2343;&#2340;&#2368;&#2348;&#2342;&#2381;&#2342;&#2354; &#2350;&#2354;&#2366; / &#2310;&#2350;&#2381;&#2361;&#2366;&#2354;&#2366;  &#2360;&#2306;&#2346;&#2369;&#2352;&#2381;&#2339; &#2350;&#2366;&#2361;&#2367;&#2340;&#2368; &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2340; &#2310;&#2354;&#2368; &#2310;&#2361;&#2375;. &#2351;&#2366; &#2346;&#2342;&#2381;&#2343;&#2340;&#2368;&#2340; &#2309;&#2344;&#2375;&#2325; &#2309;&#2337;&#2330;&#2339;&#2368; (Complication) &#2313;&#2342;&#2381;&#2349;&#2357;&#2370;  &#2358;&#2325;&#2340;&#2366;&#2340;. <br />
+  &#2313;&#2342;&#2366;&#2361;&#2352;&#2339;&#2366;&#2352;&#2381;&#2341; :- &#2358;&#2381;&#2357;&#2360;&#2344;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2340; &#2309;&#2337;&#2341;&#2355;&#2366;, &#2324;&#2359;&#2343;&#2366;&#2330;&#2375;  &#2342;&#2369;&#2359;&#2381;&#2346;&#2352;&#2367;&#2339;&#2366;&#2350;, &#2346;&#2325;&#2381;&#2359;&#2346;&#2366;&#2340;, &#2350;&#2375;&#2306;&#2342;&#2369; &#2352;&#2325;&#2381;&#2340;&#2360;&#2381;&#2340;&#2381;&#2352;&#2366;&#2357;, &#2361;&#2371;&#2342;&#2351;  &#2357; &#2347;&#2369;&#2347;&#2381;&#2347;&#2369;&#2360; &#2325;&#2381;&#2352;&#2367;&#2351;&#2366; &#2348;&#2306;&#2342; &#2346;&#2337;&#2339;&#2375; &#2357;/&#2357;&#2366; &#2350;&#2371;&#2340;&#2381;&#2351;&#2369; &#2340;&#2360;&#2375;&#2330; &#2360;&#2381;&#2357;&#2352;&#2346;&#2375;&#2335;&#2368; &#2326;&#2352;&#2366;&#2348; &#2361;&#2379;&#2339;&#2375;. &#2342;&#2366;&#2340; &#2325;&#2367;&#2306;&#2357;&#2366;  &#2337;&#2379;&#2325;&#2381;&#2351;&#2366;&#2354;&#2366; &#2332;&#2326;&#2350;&#2366; &#2361;&#2379;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2358;&#2325;&#2381;&#2351;&#2340;&#2366; &#2309;&#2360;&#2339;&#2375;.
+<ol>
+            <li>&#2350;&#2368; &#2310;&#2357;&#2358;&#2381;&#2351;&#2325;  &#2309;&#2360;&#2339;&#2366;&#2353;&#2381;&#2351;&#2366; &#2324;&#2359;&#2343;&#2366;&#2306;&#2344;&#2366; &#2357; Infusions &#2354;&#2366; &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2351;&#2366;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340;&#2379; &#2310;&#2361;&#2375;. </li>
+            <li>&#2350;&#2368; &#2357;&#2376;&#2332;&#2381;&#2334;&#2366;&#2344;&#2367;&#2325;  &#2325;&#2367;&#2306;&#2357;&#2366; &#2358;&#2376;&#2325;&#2381;&#2359;&#2339;&#2367;&#2325; &#2313;&#2342;&#2381;&#2342;&#2375;&#2358;&#2366;&#2360;&#2366;&#2336;&#2368; &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2354;&#2366; &#2342;&#2369;&#2360;&#2353;&#2381;&#2351;&#2366;&#2354;&#2366; &#2348;&#2328;&#2369; &#2342;&#2375;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; Photo &#2325;&#2366;&#2338;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368;  &#2357; T.V. &#2357;&#2352; &#2346;&#2381;&#2352;&#2360;&#2366;&#2352;&#2368;&#2340; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340;&#2379; &#2310;&#2361;&#2375;. (&#2351;&#2366;&#2350;&#2343;&#2381;&#2351;&#2375; &#2350;&#2366;&#2333;&#2366; &#2346;&#2352;&#2367;&#2330;&#2351; &#2346;&#2381;&#2352;&#2325;&#2335; &#2344;  &#2361;&#2379;&#2339;&#2381;&#2351;&#2366;&#2330;&#2368; &#2309;&#2335; &#2352;&#2366;&#2361;&#2368;&#2354;.) </li>
+            <li>&#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2342;&#2352;&#2350;&#2381;&#2351;&#2366;&#2344;  &#2325;&#2366;&#2338;&#2354;&#2375;&#2354;&#2381;&#2351;&#2366; &#2358;&#2352;&#2368;&#2352;&#2366;&#2330;&#2381;&#2351;&#2366; &#2349;&#2366;&#2327;&#2366;&#2340; &#2325;&#2367;&#2306;&#2357;&#2366; &#2313;&#2340;&#2325; (Tissue)  &#2354;&#2366; &#2350;&#2366;&#2344;&#2325; &#2346;&#2342;&#2381;&#2343;&#2340;&#2368;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2357;&#2367;&#2354;&#2381;&#2361;&#2375;&#2357;&#2366;&#2335; &#2354;&#2366;&#2357;&#2339;&#2381;&#2351;&#2366;&#2330;&#2375;  &#2360;&#2306;&#2350;&#2340;&#2368; &#2342;&#2375;&#2340;&#2379; &#2310;&#2361;&#2375;. </li>
+          </ol>
+          &#2326;&#2366;&#2354;&#2368;&#2354; &#2360;&#2361;&#2368; &#2325;&#2352;&#2339;&#2366;&#2352;&#2366; (&#2352;&#2369;&#2327;&#2381;&#2339; &#2325;&#2367;&#2306;&#2357;&#2366; &#2352;&#2370;&#2327;&#2381;&#2339;&#2366;&#2306;&#2330;&#2375; &#2332;&#2357;&#2355;&#2330;&#2375;  &#2344;&#2366;&#2340;&#2375;&#2357;&#2366;&#2312;&#2325;) &#2351;&#2366;&#2342;&#2381;&#2357;&#2366;&#2352;&#2375; &#2360;&#2306;&#2349;&#2366;&#2357;&#2367;&#2340; Complication  &#2310;&#2339;&#2367; &#2342;&#2371;&#2359;&#2381;&#2335;&#2368; &#2325;&#2350;&#2368; &#2351;&#2375;&#2339;&#2381;&#2351;&#2366;&#2330;&#2381;&#2351;&#2366; &#2346;&#2369;&#2357;&#2325;&#2354;&#2381;&#2346;&#2344;&#2375;&#2330;&#2368; &#2360;&#2306;&#2346;&#2369;&#2352;&#2381;&#2339;  &#2350;&#2366;&#2361;&#2367;&#2340;&#2368; &#2309;&#2360;&#2369;&#2344; &#2360;&#2369;&#2342;&#2381;&#2343;&#2366; &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2313;&#2332;&#2357;&#2366; / &#2337;&#2366;&#2357;&#2366; &#2337;&#2379;&#2355;&#2381;&#2351;&#2366;&#2330;&#2381;&#2351;&#2366; (Operation) &#2358;&#2360;&#2381;&#2340;&#2381;&#2352;&#2325;&#2381;&#2352;&#2367;&#2351;&#2375;&#2330;&#2368; &#2360;&#2306;&#2350;&#2340;&#2368;  &#2342;&#2375;&#2340; &#2310;&#2361;&#2375;. &#2350;&#2368; &#2346;&#2381;&#2352;&#2350;&#2366;&#2339;&#2367;&#2340; &#2325;&#2352;&#2340;&#2379; &#2325;&#2368;, &#2350;&#2368; &#2361;&#2367; &#2351;&#2366;&#2342;&#2368;, &#2360;&#2306;&#2350;&#2340;&#2368;&#2346;&#2340;&#2381;&#2352; &#2346;&#2369;&#2352;&#2381;&#2339; &#2357;&#2366;&#2330;&#2354;&#2375;  &#2310;&#2361;/&#2357;&#2366;&#2330;&#2369;&#2344; &#2342;&#2366;&#2326;&#2357;&#2354;&#2375; &#2310;&#2361;&#2375; &#2310;&#2339;&#2367; &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2350;&#2366;&#2340;&#2371;&#2349;&#2366;&#2359;&#2375;&#2340; &#2350;&#2354;&#2366; &#2360;&#2350;&#2332;&#2366;&#2357;&#2369;&#2344; &#2360;&#2366;&#2306;&#2327;&#2368;&#2340;&#2354;&#2381;&#2351;&#2366; &#2327;&#2375;&#2354;&#2375; &#2310;&#2361;&#2375;. &#2350;&#2368;  &#2360;&#2361;&#2368; &#2325;&#2352;&#2339;&#2381;&#2351;&#2366;&#2310;&#2343;&#2368; &#2360;&#2352;&#2381;&#2357; &#2326;&#2366;&#2354;&#2368; &#2332;&#2366;&#2327;&#2366; &#2349;&#2352;&#2354;&#2381;&#2351;&#2366; &#2310;&#2361;&#2375;&#2340;. &#2357;&#2366;&#2325;&#2381;&#2351; &#2346;&#2369;&#2352;&#2381;&#2339; &#2354;&#2367;&#2361;&#2367;&#2354;&#2368; &#2310;&#2361;&#2375;&#2340;; &#2310;&#2357;&#2358;&#2381;&#2351;&#2325;&#2340;&#2366;  &#2344;&#2360;&#2354;&#2375;&#2354;&#2381;&#2351;&#2366; &#2327;&#2379;&#2359;&#2381;&#2335;&#2368; &#2326;&#2379;&#2337;&#2354;&#2381;&#2351;&#2366; &#2310;&#2361;&#2375;&#2340;. &#2337;&#2377;&#2325;&#2381;&#2335;&#2352;&#2366;&#2306;&#2344;&#2368; &#2350;&#2366;&#2333;&#2381;&#2351;&#2366; &#2360;&#2352;&#2381;&#2357; &#2346;&#2381;&#2352;&#2358;&#2381;&#2344;&#2366;&#2306;&#2330;&#2368; &#2360;&#2350;&#2366;&#2343;&#2366;&#2344;&#2325;&#2366;&#2352;&#2325;  &#2313;&#2340;&#2381;&#2340;&#2352; &#2342;&#2367;&#2354;&#2368; &#2310;&#2361;&#2375;&#2340;. </td>
+      </tr>
+    </table>
+        </div>
+        <div class="cc-bottom-block pty-patient-sigs">
+        <div class="cc-sig-grid">
+          <div class="cc-sig-col">
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नातेवाईकाची सही</span></div>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नांव/नाते</span><span class="cc-sig-dots" role="presentation"></span></div>
+          </div>
+          <div class="cc-sig-col">
+            <div class="cc-sig-line"><span class="cc-sig-lbl">रूग्णाची सही</span></div>
+            <div class="cc-sig-line"><span class="cc-sig-lbl">नांव</span><span class="cc-sig-dots" role="presentation"></span></div>
+          </div>
+        </div>
+        </div>
+        <div class="cc-page2-flexfill" aria-hidden="true"></div>
+        <div class="pty-doc-footer">
+        <div class="cc-doctor-declaration">
+         <br>
+          <h3 class="cc-decl-title">डॉक्टरांचे द्वारा घोषणा</h3>
+          <p class="cc-decl-body">मी घोषणा करतो की, मी करण्यात येणारी उपचार पद्धती व शस्त्रक्रिया यांच्या परिणामांविषयी आणि कार्यपद्धतीविषयी माहिती दिली आहे आणि या रूग्णा संबंधित Complication बद्दल चर्चा केली आहे. मी रूग्णाला प्रश्न विचारण्याचा वेळ दिला आहे आणि त्याचे समाधानकारक उत्तर दिले आहे.</p>
+          <div class="cc-date-names">
+            <div class="cc-date-line"><span>तारीख&nbsp;:</span><span class="cc-footer-doa-date">__OT_DOC_DOA_DATE__</span></div>
+            
+            <div class="cc-doc-names-stack">
+              <br> <br>
+              <div class="cc-doc-names">डॉ. प्रविण व्यवहारे / डॉ. निता व्यवहारे</div>
+              <div class="cc-doc-sig-lbl">डॉक्टरची सही</div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
